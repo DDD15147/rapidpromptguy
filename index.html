@@ -1,6 +1,41 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>암송 카드</title><meta name="theme-color" content="#d9d8d3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="암송 카드"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><style>
-*{box-sizing:border-box}body{margin:0;background:#d9d8d3;color:#292a29;font-family:Arial,'Malgun Gothic',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}header{display:flex;justify-content:space-between;align-items:center;padding:25px 5%;border-bottom:1px solid #a9aaa5}header strong{letter-spacing:-.07em;font-size:22px}header button,.plain{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px}main{max-width:1000px;margin:auto;padding:52px 5%}h1{font-size:clamp(32px,7vw,62px);letter-spacing:-.07em;margin:0}p{line-height:1.65}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.intro p{margin:0;color:#62645f;font-size:14px}.empty{padding:90px 10px;text-align:center;color:#666963;border-top:1px solid #aaa}.empty p{margin-bottom:24px}.primary{border:0;background:#424541;color:#e8e8e2;padding:15px 22px}.panel{max-width:600px;margin:50px auto} .back{margin-bottom:50px;padding:0}.verse{font-size:clamp(24px,5vw,38px);line-height:1.8;letter-spacing:-.05em;word-break:keep-all;margin:36px 0}.word{display:inline-block;margin-right:.22em}label{display:block;margin:24px 0 8px;font-size:14px}input,textarea{width:100%;background:#e5e5e0;border:1px solid #aaa;padding:14px;color:#292a29;border-radius:0}textarea{min-height:180px;resize:vertical}.actions{display:flex;gap:16px;align-items:center;margin-top:24px}.error{color:#863d38}footer{padding:40px 5%;font-size:12px;color:#777a74}@media(max-width:500px){header{padding:20px 5%}main{padding-top:42px}.intro{display:block}.intro p{margin-top:8px}.panel{margin:20px auto}.back{margin-bottom:36px}}
+:root {
+  --page-bg: #d9d8d3;
+  --page-ink: #292a29;
+  --muted-ink: #62645f;
+  --rule: #a9aaa5;
+  --field-bg: #e5e5e0;
+  --field-border: #aaa;
+  --action-bg: #424541;
+  --action-ink: #e8e8e2;
+  --footer-ink: #777a74;
+  --verse-bg: #fafaf8;
+  --verse-border: #deded8;
+  --tile-ink: #292b28;
+  --tile-border: #34363220;
+  --tile-focus: #343632;
+  --tile-hover: #41443e;
+  --tile-1: #e4e4de;
+  --tile-2: #c6cbc7;
+  --tile-3: #d7d4cd;
+  --tile-4: #b8bdb7;
+  --tile-5: #dfdfd8;
+  --tile-6: #c8c6c0;
+  --tile-7: #d0d5d0;
+  --tile-8: #bfc3c0;
+  --tile-9: #e1ddd5;
+  --tile-10: #cfd1cd;
+  --quiz-wrong: #982e33;
+  --quiz-wrong-bg: #f5e5e4;
+  --quiz-right: #365b43;
+  --quiz-right-bg: #e3ede4;
+  --menu-shadow: #292a2930;
+  --menu-scrim: #292a2952;
+  scrollbar-gutter: stable;
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--page-bg);color:var(--page-ink);font-family:Arial,'Malgun Gothic',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}header{display:flex;justify-content:space-between;align-items:center;padding:25px 5%;border-bottom:1px solid var(--rule)}header strong{letter-spacing:-.07em;font-size:22px}header button,.plain{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px}main{max-width:1000px;margin:auto;padding:52px 5%}h1{font-size:clamp(32px,7vw,62px);letter-spacing:-.07em;margin:0}p{line-height:1.65}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.intro p{margin:0;color:var(--muted-ink);font-size:14px}.empty{padding:90px 10px;text-align:center;color:#666963;border-top:1px solid var(--field-border)}.empty p{margin-bottom:24px}.primary{border:0;background:var(--action-bg);color:var(--action-ink);padding:15px 22px}.panel{max-width:600px;margin:50px auto} .back{margin-bottom:50px;padding:0}.verse{font-size:clamp(24px,5vw,38px);line-height:1.8;letter-spacing:-.05em;word-break:keep-all;margin:36px 0}.word{display:inline-block;margin-right:.22em}label{display:block;margin:24px 0 8px;font-size:14px}input,textarea{width:100%;background:var(--field-bg);border:1px solid var(--field-border);padding:14px;color:var(--page-ink);border-radius:0}textarea{min-height:180px;resize:vertical}.actions{display:flex;gap:16px;align-items:center;margin-top:24px}.error{color:#863d38}footer{padding:40px 5%;font-size:12px;color:var(--footer-ink)}@media(max-width:500px){header{padding:20px 5%}main{padding-top:42px}.intro{display:block}.intro p{margin-top:8px}.panel{margin:20px auto}.back{margin-bottom:36px}}
 
 .reader { max-width: 660px; margin: 0 auto; }
 .reader .back { margin-bottom: 24px; }
@@ -20,9 +55,9 @@
   min-width: 0;
   min-height: 320px;
   padding: clamp(20px, 6vw, 48px);
-  border: 1px solid #deded8;
+  border: 1px solid var(--verse-border);
   border-radius: 12px;
-  background: #fafaf8;
+  background: var(--verse-bg);
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -30,25 +65,15 @@
 .verse-card .verse { margin: 20px 0 0; font-size: clamp(20px, 4.5vw, 30px); overflow-wrap: anywhere; }
 
 .verse-card { cursor: pointer; }
-html.practice-scroll, .practice-scroll body, .practice-scroll .verse-deck {
+html.practice-scroll, .practice-scroll .reader-screen, .practice-scroll .verse-deck {
   touch-action: pan-x pinch-zoom;
-}
-.verse-card.is-opening {
-  --open-scale: .78;
-  --open-travel: 22px;
-  animation: card-open 550ms ease-out both;
-  animation-timing-function: linear(0, .35 10%, .83 23%, 1.06 39%, 1.035 53%, .993 72%, 1);
 }
 .verse-word { display: inline-block; max-width: 100%; }
 .is-practicing .verse-word:not(.is-revealed) { opacity: 0; }
 .is-starting .verse-word:not(.is-revealed) { animation: verse-hide 520ms ease-out both; }
-.is-practicing .is-revealed {
+.is-practicing .is-revealed.is-entering {
   --word-drop: -.7em;
   animation: word-reveal 580ms cubic-bezier(.18,.76,.28,1) both;
-}
-@keyframes card-open {
-  from { transform: translateY(var(--open-travel)) scale(var(--open-scale)); }
-  to { transform: translateY(0) scale(1); }
 }
 @keyframes verse-hide {
   from { opacity: 1; filter: blur(0); }
@@ -73,13 +98,8 @@ html.practice-scroll, .practice-scroll body, .practice-scroll .verse-deck {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .verse-card.is-opening {
-    --open-scale: .96;
-    --open-travel: 3px;
-    animation-duration: 320ms;
-  }
-  .is-starting .verse-word:not(.is-revealed) { animation-duration: 260ms; }
-  .is-practicing .is-revealed { --word-drop: -.2em; animation-duration: 320ms; }
+    .is-starting .verse-word:not(.is-revealed) { animation-duration: 260ms; }
+  .is-practicing .is-revealed.is-entering { --word-drop: -.2em; animation-duration: 320ms; }
 }
 
 .grid {
@@ -95,15 +115,15 @@ html.practice-scroll, .practice-scroll body, .practice-scroll .verse-deck {
   aspect-ratio: 1.08;
   min-width: 0;
   padding: clamp(8px, 2.7vw, 24px);
-  border: 1px solid #34363220;
+  border: 1px solid var(--tile-border);
   border-radius: clamp(9px, 2.8vw, 18px);
-  color: #292b28;
+  color: var(--tile-ink);
   text-align: left;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.card:hover { border-color: #41443e; }
-.card:focus-visible { outline: 2px solid #343632; outline-offset: 2px; }
+.card:hover { border-color: var(--tile-hover); }
+.card:focus-visible { outline: 2px solid var(--tile-focus); outline-offset: 2px; }
 .card-book {
   font-size: clamp(16px, 4.8vw, 34px);
   font-weight: 750;
@@ -118,11 +138,727 @@ html.practice-scroll, .practice-scroll body, .practice-scroll .verse-deck {
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
-</style></head><body><header><strong>암송 카드</strong><button id="add">구절 추가</button></header><main id="app"></main><footer>한 구절씩, 천천히.</footer><script>
-const app=document.querySelector('#app');const colors=['#e4e4de','#c6cbc7','#d7d4cd','#b8bdb7','#dfdfd8','#c8c6c0','#d0d5d0','#bfc3c0','#e1ddd5','#cfd1cd'];let cards=[];try{cards=JSON.parse(localStorage.getItem('verse-cards')||'[]');if(!Array.isArray(cards))cards=[]}catch{cards=[]}
-const defaults=[{"reference":"창세기 1:27","text":"하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고"},{"reference":"창세기 1:28","text":"하나님이 그들에게 복을 주시며 하나님이 그들에게 이르시되 생육하고번성하여 땅에 충만하라, 땅을 정복하라, 바다의 물고기와 하늘의 새와 땅에 움직이는모든 생물을 다스리라 하시니라"},{"reference":"창세기 2:7","text":"여호와 하나님이 땅의 흙으로 사람을 지으시고 생기를 그 코에 불어넣으시니 사람이 생령이 되니라"},{"reference":"로마서 3:23","text":"모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니"},{"reference":"요한복음 8:44","text":"너희는 너희 아비 마귀에게서 났으니 너희 아비의 욕심대로 너희도행하고자 하느니라 그는 처음부터 살인한 자요 진리가 그 속에 없으므로 진리에 서지 못하고거짓을 말할 때마다 제 것으로 말하나니 이는 그가 거짓말쟁이요 거짓의 아비가 되었음이라"},{"reference":"창세기 3:5~6","text":"5. 너희가 그것을 먹는 날에는 너희 눈이 밝아져 하나님과 같이 되어선악을 알 줄 하나님이 아심이니라  6. 여자가 그 나무를 본즉 먹음직도 하고 보암직도 하고 지혜롭게 할 만큼 탐스럽기도 한 나무인지라 여자가 그 열매를 따먹고 자기와함께 있는 남편에게도 주매 그도 먹은지라"},{"reference":"골로새서 2:8","text":"누가 철학과 헛된 속임수로 너희를 사로잡을까 주의하라 이것은 사람의 전통과 세상의 초등학문을 따름이요 그리스도를 따름이 아니니라"},{"reference":"이사야 64:6","text":"무릇 우리는 다 부정한 자 같아서 우리의 의는 다 더러운 옷 같으며 우리는다 잎사귀 같이 시들므로 우리의 죄악이 바람 같이 우리를 몰아가나이다"},{"reference":"사도행전 4:12","text":"다른 이로써는 구원을 받을 수 없나니 천하 사람 중에 구원을 받을 만한다른 이름을 우리에게 주신 일이 없음이라 하였더라"},{"reference":"로마서 5:8","text":"우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로하나님께서 우리에 대한 자기의 사랑을 확증하셨느니라"}];
-for (const verse of defaults) { if (!cards.some(card => card.reference === verse.reference)) cards.push(verse); }
-function save(){localStorage.setItem('verse-cards',JSON.stringify(cards))}function element(tag,content,cls){const el=document.createElement(tag);el.textContent=content;if(cls)el.className=cls;return el}
+
+html.reader-open { overflow: hidden; }
+.reader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--page-bg);
+}
+.reader-screen.is-transitioning { pointer-events: none; }
+.reader-screen.is-pulling { user-select: none; -webkit-user-select: none; }
+.motion-hidden { visibility: hidden; }
+.floating-card {
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.library-brand { display: flex; align-items: center; gap: 10px; }
+html:has(.library-drawer[open]) { overflow: hidden; }
+.library-drawer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent;
+  color: var(--page-ink); overscroll-behavior: contain;
+}
+.library-drawer::backdrop { background: transparent; }
+.drawer-scrim { position: absolute; inset: 0; background: var(--menu-scrim); }
+.drawer-panel {
+  position: relative; display: flex; flex-direction: column; width: min(76vw, 19rem); height: 100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-inline-end: 1px solid var(--verse-border);
+  background: var(--verse-bg); box-shadow: 12px 0 36px var(--menu-shadow);
+}
+/* Lucian UX/UI Prompt #286 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#286 */
+.u286 {
+  --ux-surface-2: var(--field-bg);
+  --ux-ink: var(--page-ink);
+  --ux-line: var(--verse-border);
+  --ux-accent: var(--tile-focus);
+  color: var(--ux-ink);
+}
+.u286 :focus-visible, #library-menu-trigger:focus-visible {
+  outline: 2px solid var(--ux-accent, var(--tile-focus)); outline-offset: 3px;
+}
+.library-brand .u286-bg {
+  width: 44px; height: 44px; border: 0; border-radius: 12px;
+  background: var(--field-bg); display: grid; place-items: center;
+}
+.u286-bg span { position: relative; width: 16px; height: 12px; }
+.u286-bg i {
+  position: absolute; left: 0; width: 16px; height: 2px; border-radius: 1px; background: var(--page-ink);
+}
+.u286-bg i:nth-child(1) { top: 0; }
+.u286-bg i:nth-child(2) { top: 5px; }
+.u286-bg i:nth-child(3) { top: 10px; }
+.u286-mn { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.u286-nb {
+  display: flex; align-items: center; gap: 10px; min-height: 74px; padding: 8px 14px;
+  border-bottom: 1px solid var(--ux-line);
+}
+.u286 :is(.u286-bk, .drawer-close) {
+  display: grid; place-items: center; flex: 0 0 44px; height: 44px;
+  border: 0; border-radius: 9px; background: var(--ux-surface-2); color: var(--ux-ink); font-size: 22px;
+}
+.u286 .u286-bk[hidden] { display: none; }
+.u286-tt { flex: 1; margin: 0; font-size: 20px; letter-spacing: -.04em; }
+.u286-vw { position: absolute; inset: 0; }
+.u286-ls {
+  position: absolute; inset: 0; padding: 10px 14px; margin: 0; list-style: none;
+  overflow-y: auto; overscroll-behavior: contain;
+  transition: transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s;
+}
+.u286 .u286-it {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; height: 50px;
+  padding: 0 10px; border: 0; border-radius: 12px; background: none; color: var(--ux-ink);
+  font: inherit; font-size: 16px; font-weight: 800; letter-spacing: -.02em; text-align: left;
+  text-decoration: none; opacity: 0; transform: translateY(8px);
+  transition: opacity .3s,transform .35s cubic-bezier(.3,1.3,.5,1),background .2s;
+}
+.u286 .u286-it:hover { background: var(--ux-surface-2); }
+.u286-ls.is-in .u286-it { opacity: 1; transform: none; }
+
+.quiz-shell { max-width: 660px; margin: 0 auto; }
+.quiz-shell > .back { margin-bottom: 20px; min-height: 34px; }
+.quiz-shell h1 { font-size: clamp(28px, 6vw, 43px); margin: 0 0 16px; }
+.quiz-meta { display: flex; align-items: center; gap: 14px; color: var(--muted-ink); font-size: 13px; }
+.quiz-meta progress { flex: 1; height: 8px; accent-color: var(--action-bg); }
+.quiz-card {
+  margin: 16px 0 0; padding: clamp(16px, 4.5vw, 30px); border: 1px solid var(--verse-border);
+  border-radius: 14px; background: var(--verse-bg); overflow-wrap: anywhere;
+}
+.quiz-card h2 { margin: 0; font-size: clamp(19px, 4.8vw, 25px); letter-spacing: -.05em; }
+.quiz-prompt { margin: 6px 0 18px; color: var(--muted-ink); font-size: 14px; }
+.quiz-sentence { font-size: clamp(17px, 4vw, 23px); line-height: 2.05; white-space: pre-wrap; }
+.quiz-blank {
+  display: inline-block; width: clamp(84px, 25vw, 128px); max-width: 100%; padding: 4px 7px;
+  border-radius: 6px; border: 1px solid var(--field-border); font-size: 16px;
+}
+.quiz-choice {
+  min-height: 44px; padding: 8px 12px; border: 1px solid var(--field-border);
+  border-radius: 8px; background: var(--field-bg); color: var(--page-ink);
+  overflow-wrap: anywhere; line-height: 1.45;
+}
+.quiz-choice:not(:disabled):hover { border-color: var(--tile-hover); }
+.quiz-choice:disabled { cursor: default; }
+.quiz-shell :is(button,input):focus-visible { outline: 2px solid var(--tile-focus); outline-offset: 2px; }
+.quiz-answers { display: grid; gap: 8px; }
+.quiz-answers > button { text-align: left; }
+.quiz-answers.is-word-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quiz-answers.is-word-choice button { text-align: center; min-width: 0; }
+.quiz-bank, .quiz-order { display: flex; flex-wrap: wrap; gap: 7px; }
+.quiz-order, .quiz-chain {
+  min-height: 60px; align-content: start; padding: 9px; margin: 0 0 14px;
+  border: 1px dashed var(--field-border); border-radius: 8px; background: var(--field-bg);
+}
+.quiz-chain { line-height: 1.95; }
+.quiz-bank > button[hidden] { display: none; }
+.quiz-placeholder { align-self: center; color: var(--muted-ink); font-size: 14px; }
+.quiz-missed { font-weight: 750; text-decoration: underline; text-underline-offset: .22em; }
+.quiz-missed, .quiz-wrong { color: var(--quiz-wrong); background: var(--quiz-wrong-bg); }
+.quiz-right { color: var(--quiz-right); background: var(--quiz-right-bg); }
+.quiz-feedback { margin: 12px 0 0; font-size: 14px; }
+.quiz-feedback:empty { display: none; }
+.quiz-chain-status { min-height: 1.65em; margin: 8px 0; font-size: 14px; }
+.quiz-score { margin: 10px 0; font-size: clamp(38px, 9vw, 64px); line-height: 1.1; font-weight: 750; }
+.quiz-shell .actions { flex-wrap: wrap; }
+.quiz-shell button.primary:disabled { opacity: .55; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .u286 :is(.u286-ls,.u286-it) { transition: none !important; }
+}
+</style></head><body><div id="library-page">
+<header>
+  <div class="library-brand">
+    <button type="button" class="u286-bg" id="library-menu-trigger" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="library-drawer"><span aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <strong>암송 카드</strong>
+  </div>
+  <button id="add">구절 추가</button>
+</header>
+<main id="app"></main><footer>한 구절씩, 천천히.</footer></div>
+<!-- Lucian UX/UI Prompt #286 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#286 -->
+<dialog id="library-drawer" class="library-drawer" aria-labelledby="drawer-title">
+  <div class="drawer-scrim" aria-hidden="true"></div>
+  <div class="drawer-panel ux u286">
+    <div class="u286-nb">
+      <button type="button" class="u286-bk" aria-label="상위 메뉴" hidden>‹</button>
+      <h2 id="drawer-title" class="u286-tt">메뉴</h2>
+      <button type="button" class="drawer-close" aria-label="메뉴 닫기" autofocus>×</button>
+    </div>
+    <nav class="u286-mn" aria-label="암송 카드 메뉴"><div class="u286-vw"></div></nav>
+  </div>
+</dialog>
+<script type="application/json" id="verse-set">
+[
+  {
+    "reference": "창세기 1:27",
+    "text": "하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고"
+  },
+  {
+    "reference": "창세기 1:28",
+    "text": "하나님이 그들에게 복을 주시며 하나님이 그들에게 이르시되 생육하고번성하여 땅에 충만하라, 땅을 정복하라, 바다의 물고기와 하늘의 새와 땅에 움직이는모든 생물을 다스리라 하시니라"
+  },
+  {
+    "reference": "창세기 2:7",
+    "text": "여호와 하나님이 땅의 흙으로 사람을 지으시고 생기를 그 코에 불어넣으시니 사람이 생령이 되니라"
+  },
+  {
+    "reference": "로마서 3:23",
+    "text": "모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니"
+  },
+  {
+    "reference": "요한복음 8:44",
+    "text": "너희는 너희 아비 마귀에게서 났으니 너희 아비의 욕심대로 너희도행하고자 하느니라 그는 처음부터 살인한 자요 진리가 그 속에 없으므로 진리에 서지 못하고거짓을 말할 때마다 제 것으로 말하나니 이는 그가 거짓말쟁이요 거짓의 아비가 되었음이라"
+  },
+  {
+    "reference": "창세기 3:5~6",
+    "text": "5. 너희가 그것을 먹는 날에는 너희 눈이 밝아져 하나님과 같이 되어선악을 알 줄 하나님이 아심이니라  6. 여자가 그 나무를 본즉 먹음직도 하고 보암직도 하고 지혜롭게 할 만큼 탐스럽기도 한 나무인지라 여자가 그 열매를 따먹고 자기와함께 있는 남편에게도 주매 그도 먹은지라"
+  },
+  {
+    "reference": "골로새서 2:8",
+    "text": "누가 철학과 헛된 속임수로 너희를 사로잡을까 주의하라 이것은 사람의 전통과 세상의 초등학문을 따름이요 그리스도를 따름이 아니니라"
+  },
+  {
+    "reference": "이사야 64:6",
+    "text": "무릇 우리는 다 부정한 자 같아서 우리의 의는 다 더러운 옷 같으며 우리는다 잎사귀 같이 시들므로 우리의 죄악이 바람 같이 우리를 몰아가나이다"
+  },
+  {
+    "reference": "사도행전 4:12",
+    "text": "다른 이로써는 구원을 받을 수 없나니 천하 사람 중에 구원을 받을 만한다른 이름을 우리에게 주신 일이 없음이라 하였더라"
+  },
+  {
+    "reference": "로마서 5:8",
+    "text": "우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로하나님께서 우리에 대한 자기의 사랑을 확증하셨느니라"
+  }
+]
+</script><script>
+const app = document.querySelector('#app');
+const libraryPage = document.querySelector('#library-page');
+const paletteSize = 10;
+const legacyStorageKey = 'verse-cards';
+const storageKey = 'verse-custom-cards';
+
+function loadCards(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data.filter(card => typeof card?.reference === 'string' && typeof card.text === 'string') : null;
+  } catch {
+    return null;
+  }
+}
+const defaults = JSON.parse(document.querySelector('#verse-set').textContent);
+// Extract user-created cards from the former storage format, which also saved built-in cards.
+const customCards = loadCards(storageKey) ?? (loadCards(legacyStorageKey) ?? []).filter(card =>
+  !defaults.some(verse => verse.reference === card.reference && verse.text === card.text));
+const cards = [...defaults, ...customCards];
+function save() { localStorage.setItem(storageKey, JSON.stringify(customCards)); }
+function element(tag,content,cls){const el=document.createElement(tag);el.textContent=content;if(cls)el.className=cls;return el}
+
+const quizModes = {
+  blanks: { title: '빈칸 채우기', prompt: '빈칸에 들어갈 단어를 적으세요.', render: blankQuestion },
+  order: { title: '단어 순서 맞추기', prompt: '단어를 눌러 구절의 순서대로 놓으세요.', render: orderQuestion },
+  reference: { title: '구절 찾기', prompt: '이 장절에 해당하는 구절을 고르세요.', render: referenceQuestion },
+  chain: { title: '이어질 단어 고르기', prompt: '네 단어 중 이어질 단어를 하나 고르세요.', render: chainQuestion }
+};
+const quizRoundSize = 5;
+const wordChoiceCount = 4;
+// These words supplement a short deck. They are not tied to any particular verse set.
+const reserveWords = '기차 가위 우산 모래 단추 거울 피아노 구름 연필 토끼 벽돌 종이 호수 접시 등대 주머니 자전거 나비 사과 양말 봉투 시계 그림자 바구니 정거장 장갑 lantern pebble violin basket mirror rabbit paper clock ocean cloud'.split(' ');
+
+function answerKey(value) {
+  return value.trim().normalize('NFC').toLocaleLowerCase('ko');
+}
+
+function verseTokens(text) {
+  const words = [];
+  for (const match of text.matchAll(/\S+/gu)) {
+    if (/^\d+[.:]$/.test(match[0])) continue;
+    const word = match[0].match(/[\p{L}\p{N}](?:.*[\p{L}\p{N}\p{M}])?/u);
+    if (!word) continue;
+    const start = match.index + word.index;
+    words.push({ value: word[0], start, end: start + word[0].length });
+  }
+  return words;
+}
+
+function shuffled(values) {
+  const result = [...values];
+  for (let index = result.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
+}
+
+function uniqueBy(values, key) {
+  const seen = new Set();
+  return values.filter(value => {
+    const id = key(value);
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+function buildQuiz(mode, deck) {
+  const entries = deck.map(card => ({ ...card, words: verseTokens(card.text) })).filter(card => card.words.length);
+  const vocabulary = uniqueBy(entries.flatMap(card => card.words.map(word => word.value)), answerKey);
+  const textKey = card => answerKey(card.text.replace(/\s+/gu, ' '));
+  const referenceKey = card => answerKey(card.reference.replace(/\s+/gu, ' '));
+  const eligible = entries.filter(card => {
+    if (mode === 'order') return new Set(card.words.map(word => answerKey(word.value))).size > 1;
+    if (mode === 'reference') {
+      // Do not ask questions when one reference could mean more than one answer.
+      const sameReference = entries.filter(other => referenceKey(card) === referenceKey(other));
+      return sameReference.every(other => textKey(card) === textKey(other)) &&
+        entries.some(other => textKey(card) !== textKey(other));
+    }
+    return true;
+  });
+  const round = uniqueBy(shuffled(eligible), card => `${referenceKey(card)}\n${textKey(card)}`).slice(0, quizRoundSize);
+  return round.map((card, index) => {
+    const distractors = mode === 'reference'
+      ? uniqueBy(shuffled(entries).filter(other => textKey(other) !== textKey(card)), textKey).slice(0, 3)
+      : [];
+    return { card, index, vocabulary, distractors };
+  });
+}
+
+function closeSpelling(a, b) {
+  const left = Array.from(answerKey(a));
+  const right = Array.from(answerKey(b));
+  if (left.length > 1 && right.length > 1 &&
+      (left.slice(0, 2).join('') === right.slice(0, 2).join('') ||
+       left.slice(-2).join('') === right.slice(-2).join(''))) return true;
+  const leftParts = Array.from(left.join('').normalize('NFD'));
+  const rightParts = Array.from(right.join('').normalize('NFD'));
+  return leftParts.length === rightParts.length &&
+    leftParts.filter((part, index) => part !== rightParts[index]).length <= 1;
+}
+
+function confusableWords(answer, pool, excluded) {
+  const spelling = Array.from(answerKey(answer));
+  const available = shuffled(pool.filter(word => !excluded.has(answerKey(word))));
+  // Prefer real words sharing a stem or ending before making near-spelling variants.
+  if (spelling.length >= 2) {
+    const beginning = spelling.slice(0, 2).join('');
+    const ending = spelling.slice(-2).join('');
+    const groups = shuffled([
+      available.filter(word => answerKey(word).startsWith(beginning)),
+      available.filter(word => answerKey(word).endsWith(ending))
+    ]);
+    const group = groups.find(words => words.length >= wordChoiceCount - 1);
+    if (group) return group.slice(0, wordChoiceCount - 1);
+  }
+  const parts = Array.from(answer.normalize('NFD'));
+  const candidates = available.map(word => Array.from(word.normalize('NFD')));
+  // Every option shares the same spelling pattern and varies in the same single position.
+  const patterns = shuffled(parts.map((part, index) => {
+    const code = part.codePointAt(0);
+    const hangulRanges = [[0x1100, 19], [0x1161, 21], [0x11a8, 27]];
+    const range = hangulRanges.find(([first, length]) => code >= first && code < first + length);
+    const alphabet = range ? Array.from({ length: range[1] }, (_, offset) => String.fromCodePoint(range[0] + offset))
+      : /[a-z]/i.test(part) ? Array.from(part === part.toUpperCase() ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'abcdefghijklmnopqrstuvwxyz')
+      : /[0-9]/.test(part) ? Array.from('0123456789') : [];
+    const real = candidates.filter(value => value.length === parts.length &&
+      value.every((letter, position) => position === index || letter === parts[position])).map(value => value[index]);
+    const options = [...real, ...shuffled(alphabet)].map(replacement =>
+      [...parts.slice(0, index), replacement, ...parts.slice(index + 1)].join('').normalize('NFC'));
+    return { realCount: real.length, options };
+  })).sort((a, b) => b.realCount - a.realCount);
+  for (const pattern of patterns) {
+    const options = uniqueBy(pattern.options.filter(word => !excluded.has(answerKey(word))), answerKey);
+    if (options.length >= wordChoiceCount - 1) return options.slice(0, wordChoiceCount - 1);
+  }
+  // Use a shared suffix pattern for scripts without a configured character range.
+  return shuffled('abcdefghijklmnpqrstuvwxyz').map(suffix => answer + suffix)
+    .filter(word => !excluded.has(answerKey(word))).slice(0, wordChoiceCount - 1);
+}
+
+function nextWordOptions(answer, vocabulary, previous, upcoming) {
+  const excluded = new Set([answer, ...previous, upcoming ?? ''].map(answerKey));
+  const sameScript = word => /\p{Script=Hangul}/u.test(word) === /\p{Script=Hangul}/u.test(answer);
+  const pool = [...shuffled(vocabulary), ...shuffled(reserveWords).filter(sameScript)];
+  let choices = [];
+  if (Math.random() < .5) {
+    const unrelated = [answer];
+    for (const word of pool) {
+      if (excluded.has(answerKey(word)) || unrelated.some(other => closeSpelling(word, other))) continue;
+      unrelated.push(word);
+      if (unrelated.length === wordChoiceCount) break;
+    }
+    choices = unrelated.slice(1);
+  }
+  if (choices.length !== wordChoiceCount - 1) choices = confusableWords(answer, vocabulary, excluded);
+  return shuffled([answer, ...choices]);
+}
+
+function quizButton(text, action, className = 'quiz-choice') {
+  const button = element('button', text, className);
+  button.type = 'button';
+  button.onclick = action;
+  return button;
+}
+
+function quizStatus(className = 'quiz-feedback') {
+  const status = element('p', '', className);
+  status.setAttribute('role', 'status');
+  return status;
+}
+
+function blankQuestion(panel, { card, index }, finish) {
+  const count = Math.min(1 + Math.floor(index / 2), card.words.length);
+  const keywords = card.words.filter(word => Array.from(word.value).length >= 2);
+  const targets = shuffled(keywords.length >= count ? keywords : card.words)
+    .slice(0, count).sort((a, b) => a.start - b.start);
+  const form = document.createElement('form');
+  const sentence = element('p', '', 'quiz-sentence');
+  const feedback = quizStatus();
+  let offset = 0;
+  const fields = targets.map((word, index) => {
+    const input = element('input', '', 'quiz-blank');
+    input.required = true;
+    input.autocomplete = 'off';
+    input.setAttribute('autocapitalize', 'none');
+    input.spellcheck = false;
+    input.setAttribute('aria-label', `${index + 1}번째 빈칸`);
+    sentence.append(card.text.slice(offset, word.start), input);
+    offset = word.end;
+    return input;
+  });
+  sentence.append(card.text.slice(offset));
+  const submit = element('button', '채점하기', 'primary');
+  const actions = element('div', '', 'actions');
+  actions.append(submit);
+  form.append(sentence, feedback, actions);
+  panel.append(form);
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const correct = fields.reduce((score, input, index) => {
+      const matches = answerKey(input.value) === answerKey(targets[index].value);
+      input.readOnly = true;
+      input.classList.add(matches ? 'quiz-right' : 'quiz-wrong');
+      return score + Number(matches);
+    }, 0);
+    submit.disabled = true;
+    feedback.textContent = correct === count ? '모든 빈칸을 맞혔어요.' :
+      `${count}개 중 ${correct}개 정답 · 정답 ${targets.map(word => word.value).join(' / ')}`;
+    finish(correct / count);
+  };
+}
+
+function orderQuestion(panel, { card }, finish) {
+  const words = card.words.map(word => word.value);
+  const bank = element('div', '', 'quiz-bank');
+  const order = element('div', '', 'quiz-order');
+  order.setAttribute('aria-label', '고른 단어');
+  const choices = shuffled(words).map(value => ({ value }));
+  // A shuffle can return the solution, including when the verse repeats several words.
+  if (choices.every((choice, index) => answerKey(choice.value) === answerKey(words[index]))) {
+    const other = choices.findIndex(choice => answerKey(choice.value) !== answerKey(choices[0].value));
+    [choices[0], choices[other]] = [choices[other], choices[0]];
+  }
+  const picked = [];
+  const placeholder = element('span', '고른 단어가 여기에 표시돼요.', 'quiz-placeholder');
+  const feedback = quizStatus();
+  const submit = quizButton('채점하기', () => {
+    if (picked.length !== words.length || submit.disabled) return;
+    let correct = 0;
+    [...order.children].forEach((button, index) => {
+      const matches = answerKey(picked[index].value) === answerKey(words[index]);
+      correct += Number(matches);
+      button.disabled = true;
+      button.classList.add(matches ? 'quiz-right' : 'quiz-wrong');
+    });
+    submit.disabled = true;
+    feedback.textContent = correct === words.length ? '순서가 맞아요.' : `정답 · ${card.text}`;
+    finish(correct === words.length ? 1 : 0);
+  }, 'primary');
+  submit.disabled = true;
+  choices.forEach(choice => {
+    const button = quizButton(choice.value, () => {
+      picked.push(choice);
+      placeholder.remove();
+      button.hidden = true;
+      const chosen = quizButton(choice.value, () => {
+        picked.splice(picked.indexOf(choice), 1);
+        chosen.remove();
+        button.hidden = false;
+        if (!picked.length) order.append(placeholder);
+        submit.disabled = true;
+        button.focus();
+      });
+      chosen.setAttribute('aria-label', `${choice.value} 빼기`);
+      order.append(chosen);
+      submit.disabled = picked.length !== words.length;
+      const focus = submit.disabled ? [...bank.children].find(option => !option.hidden) : submit;
+      if (document.activeElement === button || document.activeElement === document.body) focus?.focus({ preventScroll: true });
+    });
+    bank.append(button);
+  });
+  order.append(placeholder);
+  const actions = element('div', '', 'actions');
+  actions.append(submit);
+  panel.append(order, bank, feedback, actions);
+}
+
+function referenceQuestion(panel, { card, distractors }, finish) {
+  const answers = element('div', '', 'quiz-answers');
+  const feedback = quizStatus();
+  let answered = false;
+  shuffled([card, ...distractors]).forEach(option => {
+    const button = quizButton(option.text, () => {
+      if (answered) return;
+      answered = true;
+      const correct = option === card;
+      for (const choice of answers.children) choice.disabled = true;
+      answers.querySelector('[data-correct]').classList.add('quiz-right');
+      if (!correct) button.classList.add('quiz-wrong');
+      feedback.textContent = correct ? '맞았어요.' : `정답 · ${card.text}`;
+      finish(Number(correct));
+    });
+    if (option === card) button.dataset.correct = '';
+    answers.append(button);
+  });
+  panel.append(answers, feedback);
+}
+
+function chainQuestion(panel, { card, vocabulary }, finish) {
+  const sentence = element('p', '', 'quiz-sentence quiz-chain');
+  const marker = element('span', '…', 'quiz-placeholder');
+  const answers = element('div', '', 'quiz-answers is-word-choice');
+  answers.setAttribute('aria-label', '다음 단어 선택지');
+  const status = quizStatus('quiz-chain-status');
+  let position = 0;
+  let correct = 0;
+  let previous = [];
+  marker.setAttribute('aria-hidden', 'true');
+  sentence.append(card.text.slice(0, card.words[0].start), marker);
+  panel.append(sentence, status, answers);
+
+  function showOptions() {
+    const word = card.words[position];
+    const upcoming = card.words[position + 1]?.value;
+    const options = nextWordOptions(word.value, vocabulary, previous, upcoming);
+    previous = options;
+    answers.replaceChildren(...options.map(option => quizButton(option, event => {
+      // The four buttons are replaced on each turn.
+      if (!answers.contains(event.currentTarget)) return;
+      const matches = answerKey(option) === answerKey(word.value);
+      correct += Number(matches);
+      const filled = element('span', word.value, matches ? '' : 'quiz-missed');
+      if (!matches) filled.setAttribute('aria-label', `놓친 단어 ${word.value}`);
+      const next = card.words[position + 1];
+      marker.before(filled, card.text.slice(word.end, next?.start ?? card.text.length));
+      position++;
+      const notice = matches ? '정답' : `오답 · ${word.value} (감점)`;
+      if (next) {
+        status.textContent = `${notice} · 다음 ${position + 1}/${card.words.length}번째 단어`;
+        showOptions();
+        if (event.detail === 0) answers.firstElementChild.focus();
+      } else {
+        marker.remove();
+        answers.replaceChildren();
+        status.textContent = `${notice} · ${card.words.length}개 중 ${correct}개 정답`;
+        finish(correct / card.words.length);
+      }
+    })));
+  }
+  status.textContent = `1/${card.words.length}번째 단어`;
+  showOptions();
+}
+
+function startQuiz(mode) {
+  stopReading();
+  const type = quizModes[mode];
+  const round = buildQuiz(mode, cards);
+  const shell = element('section', '', 'quiz-shell');
+  const heading = element('h1', type.title);
+  heading.tabIndex = -1;
+  const returnHome = () => {
+    home();
+    document.querySelector('#library-menu-trigger').focus();
+  };
+  shell.append(quizButton('← 전체 구절', returnHome, 'plain back'), heading);
+  app.replaceChildren(shell);
+
+  if (!round.length) {
+    const message = mode === 'reference' ? '구절 찾기에는 서로 다른 구절이 두 개 이상 필요하고, 문제의 장절은 한 구절을 가리켜야 해요.' :
+      mode === 'order' ? '서로 다른 단어가 두 개 이상인 구절을 추가해 주세요.' : '먼저 암송 구절을 추가해 주세요.';
+    shell.append(element('p', message, 'quiz-card'));
+    heading.focus();
+    return;
+  }
+
+  const meta = element('div', '', 'quiz-meta');
+  const counter = element('span', '');
+  const progress = document.createElement('progress');
+  progress.max = round.length;
+  progress.setAttribute('aria-label', '테스트 진행률');
+  const panel = element('section', '', 'quiz-card');
+  const actions = element('div', '', 'actions');
+  meta.append(counter, progress);
+  shell.append(meta, panel, actions);
+  let total = 0;
+
+  function showQuestion(index) {
+    const question = round[index];
+    const reference = element('h2', question.card.reference);
+    reference.tabIndex = -1;
+    panel.replaceChildren(reference, element('p', type.prompt, 'quiz-prompt'));
+    actions.replaceChildren();
+    counter.textContent = `${index + 1} / ${round.length} 문제`;
+    progress.value = index;
+    type.render(panel, question, fraction => {
+      total += fraction;
+      progress.value = index + 1;
+      const last = index + 1 === round.length;
+      const next = quizButton(last ? '결과 보기' : '다음 문제', () => {
+        if (!last) {
+          showQuestion(index + 1);
+          return;
+        }
+        const result = element('h2', '테스트 완료');
+        result.tabIndex = -1;
+        counter.textContent = `${round.length}문제 완료`;
+        panel.replaceChildren(result, element('p', `${Math.round(total / round.length * 100)}점`, 'quiz-score'));
+        actions.replaceChildren(quizButton('다시 하기', () => startQuiz(mode), 'primary'),
+          quizButton('전체 구절', returnHome, 'quiz-choice'));
+        result.focus();
+      }, 'primary');
+      actions.replaceChildren(next);
+      next.focus({ preventScroll: true });
+    });
+    reference.focus();
+  }
+  showQuestion(0);
+}
+
+function setupLibraryMenu() {
+  const trigger = document.querySelector('#library-menu-trigger');
+  const drawer = document.querySelector('#library-drawer');
+  const panel = drawer.querySelector('.drawer-panel');
+  const scrim = drawer.querySelector('.drawer-scrim');
+  const view = drawer.querySelector('.u286-vw');
+  const title = drawer.querySelector('#drawer-title');
+  const back = drawer.querySelector('.u286-bk');
+  const close = drawer.querySelector('.drawer-close');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const menu = {
+    title: '메뉴',
+    items: [{
+      title: '테스트',
+      items: Object.entries(quizModes).map(([key, mode]) => ({
+        title: mode.title,
+        action: () => startQuiz(key)
+      }))
+    }]
+  };
+  const stack = [menu];
+  let closing = false;
+  let motion = [];
+
+  function renderMenu(direction = 0) {
+    const page = stack.at(-1);
+    const old = view.querySelector('.u286-ls:not([inert])');
+    const list = element('ul', '', 'u286-ls');
+    page.items.forEach((entry, index) => {
+      const item = document.createElement('li');
+      const button = quizButton(entry.title, () => {
+        if (entry.items) {
+          stack.push(entry);
+          renderMenu(1);
+        } else {
+          closeMenu(entry.action);
+        }
+      }, 'u286-it');
+      if (entry.items) {
+        const arrow = element('span', '›');
+        arrow.setAttribute('aria-hidden', 'true');
+        button.append(arrow);
+      }
+      button.style.transitionDelay = `${.05 + .04 * index}s`;
+      item.append(button);
+      list.append(item);
+    });
+    if (old && !reducedMotion.matches) list.style.transform = `translateX(${direction * 100}%)`;
+    view.append(list);
+    title.textContent = page.title;
+    if (direction) (list.querySelector('button') ?? close).focus({ preventScroll: true });
+    back.hidden = stack.length === 1;
+    if (old) {
+      old.inert = true;
+      if (reducedMotion.matches) old.remove();
+      else {
+        old.style.transform = `translateX(${-direction * 30}%)`;
+        old.style.opacity = '0';
+        setTimeout(() => old.remove(), 400);
+      }
+    }
+    if (reducedMotion.matches) list.classList.add('is-in');
+    else requestAnimationFrame(() => requestAnimationFrame(() => {
+      list.style.transform = '';
+      list.classList.add('is-in');
+    }));
+  }
+
+  async function closeMenu(action) {
+    if (!drawer.open || closing) return;
+    closing = true;
+    const transform = getComputedStyle(panel).transform;
+    const opacity = getComputedStyle(scrim).opacity;
+    motion.forEach(animation => animation.cancel());
+    if (!reducedMotion.matches) {
+      const timing = { duration: 260, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' };
+      motion = [
+        panel.animate([{ transform }, { transform: 'translateX(-100%)' }], timing),
+        scrim.animate([{ opacity }, { opacity: 0 }], timing)
+      ];
+      await Promise.allSettled(motion.map(animation => animation.finished));
+    }
+    drawer.close();
+    motion.forEach(animation => animation.cancel());
+    motion = [];
+    trigger.setAttribute('aria-expanded', 'false');
+    closing = false;
+    if (action) action();
+    else trigger.focus({ preventScroll: true });
+  }
+
+  back.onclick = () => {
+    stack.pop();
+    renderMenu(-1);
+  };
+  trigger.onclick = () => {
+    if (drawer.open) return;
+    stack.splice(1);
+    view.replaceChildren();
+    renderMenu();
+    drawer.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+    if (reducedMotion.matches) return;
+    const timing = { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' };
+    motion = [
+      panel.animate([{ transform: 'translateX(-100%)' }, { transform: 'none' }], timing),
+      scrim.animate([{ opacity: 0 }, { opacity: 1 }], timing)
+    ];
+  };
+  close.onclick = () => closeMenu();
+  scrim.onclick = () => closeMenu();
+  drawer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeMenu();
+  });
+}
+
 function home() {
   stopReading();
   app.replaceChildren();
@@ -142,8 +878,8 @@ function home() {
       `${chapter}장 ${start}${end ? `–${end}` : ''}절`);
     button.append(element('span', book, 'card-book'));
     if (label) button.append(element('span', label, 'card-location'));
-    button.style.background = colors[index % colors.length];
-    button.onclick = () => detail(index);
+    button.style.background = `var(--tile-${index % paletteSize + 1})`;
+    button.onclick = () => detail(index, grid);
     grid.append(button);
   });
   app.append(grid);
@@ -166,7 +902,7 @@ function practiceCard(slide, text, syncPracticeScroll) {
     slide.classList.toggle('is-starting', active);
     if (active) hideTimer = setTimeout(() => slide.classList.remove('is-starting'), 520);
     tokens.forEach(token => {
-      token.classList.remove('is-revealed');
+      token.classList.remove('is-revealed', 'is-entering');
       if (active) token.setAttribute('aria-hidden', 'true');
       else token.removeAttribute('aria-hidden');
     });
@@ -185,34 +921,101 @@ function practiceCard(slide, text, syncPracticeScroll) {
     const next = Math.max(-1, Math.min(tokens.length - 1, current + direction));
     if (next === current) return;
     slide.classList.remove('is-starting');
-    const previous = tokens[current];
-    previous?.classList.remove('is-revealed');
-    previous?.setAttribute('aria-hidden', 'true');
+    if (next > current) {
+      for (let i = current + 1; i <= next; i++) {
+        const word = tokens[i];
+        word.classList.add('is-revealed', 'is-entering');
+        word.removeAttribute('aria-hidden');
+        word.addEventListener('animationend', () => word.classList.remove('is-entering'), { once: true });
+      }
+    } else {
+      for (let i = current; i > next; i--) {
+        tokens[i].classList.remove('is-revealed', 'is-entering');
+        tokens[i].setAttribute('aria-hidden', 'true');
+      }
+    }
     current = next;
-    const word = tokens[current];
-    word?.classList.add('is-revealed');
-    word?.removeAttribute('aria-hidden');
-    word?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 }
 
 let stopReading = () => {};
 
-function detail(index) {
-  app.replaceChildren();
+function floatingCard(card, frame = card.getBoundingClientRect()) {
+  const copy = card.cloneNode(true);
+  copy.classList.remove('motion-hidden');
+  copy.classList.add('floating-card');
+  copy.inert = true;
+  copy.setAttribute('aria-hidden', 'true');
+  Object.assign(copy.style, {
+    left: `${frame.left}px`, top: `${frame.top}px`,
+    width: `${frame.width}px`, height: `${frame.height}px`
+  });
+  document.body.append(copy);
+  return copy;
+}
+
+function moveCard(from, to, screen, { opening, opacity, signal }) {
+  const source = from.getBoundingClientRect();
+  const target = to.getBoundingClientRect();
+  const departure = floatingCard(from, source);
+  const arrival = floatingCard(to, target);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const duration = reducedMotion ? 180 : opening ? 520 : 390;
+  const progress = reducedMotion
+    ? [[0, 0], [1, 1]]
+    : opening
+      ? [[0, 0], [.28, .68], [.52, 1.022], [.72, .996], [1, 1]]
+      : [[0, 0], [.2, .12], [.52, .84], [.76, 1.016], [1, 1]];
+
+  function flight(copy, base) {
+    return copy.animate(progress.map(([offset, step]) => {
+      const x = source.left + (target.left - source.left) * step - base.left;
+      const y = source.top + (target.top - source.top) * step - base.top;
+      const width = source.width + (target.width - source.width) * step;
+      const height = source.height + (target.height - source.height) * step;
+      return { offset, transform: `translate(${x}px, ${y}px) scale(${width / base.width}, ${height / base.height})` };
+    }), { duration, fill: 'both', easing: 'ease-out' });
+  }
+
+  const animations = [
+    flight(departure, source),
+    flight(arrival, target),
+    departure.animate([{ opacity: 1 }, { opacity: 0, offset: .68 }, { opacity: 0 }], { duration, fill: 'both' }),
+    arrival.animate([{ opacity: 0 }, { opacity: 0, offset: .15 }, { opacity: 1, offset: .75 }, { opacity: 1 }], { duration, fill: 'both' }),
+    screen.animate([{ opacity }, { opacity: opening ? 1 : 0 }], { duration, fill: 'both', easing: 'ease-out' })
+  ];
+  const cancel = () => animations.forEach(animation => animation.cancel());
+  signal.addEventListener('abort', cancel, { once: true });
+  return Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+    signal.removeEventListener('abort', cancel);
+    departure.remove();
+    arrival.remove();
+    cancel();
+  });
+}
+
+function detail(index, grid) {
   const session = new AbortController();
   const { signal } = session;
+  const screen = element('div', '', 'reader-screen is-transitioning');
+  screen.inert = true;
+  const header = libraryPage.querySelector('header').cloneNode(true);
+  const add = header.querySelector('button');
+  add.removeAttribute('id');
+  add.onclick = form;
+  const main = document.createElement('main');
+  const footer = libraryPage.querySelector('footer').cloneNode(true);
+  screen.append(header, main, footer);
   stopReading = () => {
     session.abort();
-    document.documentElement.classList.remove('practice-scroll');
+    screen.remove();
+    libraryPage.inert = false;
+    document.documentElement.classList.remove('practice-scroll', 'reader-open');
   };
   const reader = document.createElement('section');
   reader.className = 'reader';
   const back = element('button', '전체 구절', 'plain back');
-  back.onclick = () => {
-    home();
-    app.querySelectorAll('.card')[index].focus();
-  };
+  back.onclick = () => closeReader();
   const deck = document.createElement('div');
   deck.className = 'verse-deck';
   deck.setAttribute('aria-label', '암송 구절 카드');
@@ -233,18 +1036,46 @@ function detail(index) {
     return practiceCard(slide, card.text, syncPracticeScroll);
   });
   reader.append(back, deck);
-  app.append(reader);
+  main.append(reader);
+  document.body.append(screen);
+  document.documentElement.classList.add('reader-open');
+  libraryPage.inert = true;
 
   function slideOffset(slide) {
     return slide.offsetLeft - deck.firstElementChild.offsetLeft;
   }
 
   const opening = deck.children[index];
+  const selectedTile = grid.children[index];
   deck.scrollLeft = slideOffset(opening);
-  opening.classList.add('is-opening');
-  opening.addEventListener('animationend', () => opening.classList.remove('is-opening'), { once: true });
-  opening.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  opening.classList.add('motion-hidden');
+  selectedTile.classList.add('motion-hidden');
+  moveCard(selectedTile, opening, screen, { opening: true, opacity: 0, signal }).then(() => {
+    opening.classList.remove('motion-hidden');
+    selectedTile.classList.remove('motion-hidden');
+    if (signal.aborted) return;
+    screen.inert = false;
+    screen.classList.remove('is-transitioning');
+    opening.focus({ preventScroll: true });
+  });
+
+  async function closeReader(startCard = deck.children[index], opacity = 1) {
+    if (screen.classList.contains('is-transitioning')) return;
+    screen.classList.add('is-transitioning');
+    screen.inert = true;
+    stopMomentum();
+    const tile = grid.children[index];
+    tile.scrollIntoView({ block: 'nearest' });
+    tile.classList.add('motion-hidden');
+    deck.children[index].classList.add('motion-hidden');
+    const flight = moveCard(startCard, tile, screen, { opening: false, opacity, signal });
+    if (startCard.classList.contains('floating-card')) startCard.remove();
+    await flight;
+    tile.classList.remove('motion-hidden');
+    if (signal.aborted) return;
+    stopReading();
+    tile.focus({ preventScroll: true });
+  }
 
   deck.addEventListener('scroll', () => {
     const stride = deck.children.length > 1 ? slideOffset(deck.children[1]) : deck.clientWidth;
@@ -253,6 +1084,12 @@ function detail(index) {
   }, { passive: true });
   document.addEventListener('keydown', event => {
     if (event.target.closest('input, textarea, [contenteditable]')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeReader();
+      return;
+    }
+    if (screen.inert) return;
     if (isPracticing() && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       event.preventDefault();
       stepByCard[index](event.key === 'ArrowDown' ? 1 : -1);
@@ -265,13 +1102,42 @@ function detail(index) {
     next.focus({ preventScroll: true });
   }, { signal });
 
-  let lastWheel = -Infinity;
+  const pixelsPerWord = 48;
+  let accumulated = 0;
+  let velocity = 0;
+  let animationFrame = 0;
+  let lastFrame = 0;
+
+  function moveWords(distance) {
+    accumulated += distance;
+    const steps = Math.trunc(accumulated / pixelsPerWord);
+    if (!steps) return;
+    accumulated -= steps * pixelsPerWord;
+    stepByCard[index](steps);
+  }
+
+  function stopMomentum() {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    velocity = 0;
+    accumulated = 0;
+  }
+
+  function coast(time) {
+    if (!isPracticing() || signal.aborted) return stopMomentum();
+    const elapsed = Math.min(time - lastFrame, 32);
+    lastFrame = time;
+    moveWords(velocity * elapsed);
+    velocity *= Math.exp(-elapsed / 210);
+    if (Math.abs(velocity) < .025) return stopMomentum();
+    animationFrame = requestAnimationFrame(coast);
+  }
+
   document.addEventListener('wheel', event => {
     if (!isPracticing() || event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     event.preventDefault();
-    const now = performance.now();
-    if (now - lastWheel > 140) stepByCard[index](Math.sign(event.deltaY));
-    lastWheel = now;
+    const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+    moveWords(event.deltaY * multiplier);
   }, { passive: false, signal });
 
   let touch;
@@ -279,26 +1145,171 @@ function detail(index) {
   document.addEventListener('pointerdown', event => {
     if (!event.isPrimary) return;
     suppressTap = false;
+    stopMomentum();
     if (isPracticing() && event.pointerType === 'touch') {
-      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY, lastY: event.clientY, lastTime: performance.now(), velocity: 0, vertical: false };
     }
   }, { signal });
-  document.addEventListener('pointercancel', () => { touch = undefined; }, { signal });
+  document.addEventListener('pointermove', event => {
+    if (touch?.id !== event.pointerId) return;
+    const x = event.clientX - touch.x;
+    const y = touch.y - event.clientY;
+    if (!touch.vertical && Math.abs(y) > 8 && Math.abs(y) > Math.abs(x)) touch.vertical = true;
+    if (!touch.vertical) return;
+    const now = performance.now();
+    const elapsed = Math.max(1, now - touch.lastTime);
+    const distance = touch.lastY - event.clientY;
+    touch.velocity = .65 * touch.velocity + .35 * distance / elapsed;
+    touch.lastY = event.clientY;
+    touch.lastTime = now;
+    moveWords(distance);
+  }, { signal });
+  document.addEventListener('pointercancel', () => { touch = undefined; stopMomentum(); }, { signal });
   document.addEventListener('pointerup', event => {
     if (touch?.id !== event.pointerId) return;
     const x = event.clientX - touch.x;
     const y = touch.y - event.clientY;
+    suppressTap = Math.abs(y) >= 20 && Math.abs(y) > Math.abs(x);
+    if (touch.vertical && isPracticing()) {
+      const elapsed = performance.now() - touch.lastTime;
+      velocity = elapsed < 100 ? Math.max(-2, Math.min(2, touch.velocity)) : 0;
+      if (Math.abs(velocity) >= .025) {
+        lastFrame = performance.now();
+        animationFrame = requestAnimationFrame(coast);
+      }
+    }
     touch = undefined;
-    suppressTap = Math.abs(y) >= 30 && Math.abs(y) > Math.abs(x);
-    if (suppressTap && isPracticing()) stepByCard[index](Math.sign(y));
   }, { signal });
+  signal.addEventListener('abort', stopMomentum, { once: true });
   document.addEventListener('click', event => {
     if (!suppressTap || event.detail === 0) return;
     suppressTap = false;
     event.stopPropagation();
     event.preventDefault();
   }, { capture: true, signal });
+
+  let pull;
+  let wheelRelease;
+
+  function beginPull(target, x, y, input) {
+    const slide = deck.children[index];
+    if (screen.inert || screen.scrollTop > 1 || isPracticing() || !slide.contains(target) || pull) return;
+    pull = { slide, x, y, input, distance: 0, lastY: y, lastTime: performance.now(), speed: 0 };
+  }
+
+  function showPull(distance) {
+    if (!pull.copy) {
+      pull.copy = floatingCard(pull.slide);
+      pull.slide.classList.add('motion-hidden');
+      screen.classList.add('is-pulling');
+    }
+    pull.distance = Math.max(0, distance);
+    const travel = Math.min(pull.distance * .82, screen.clientHeight * .55);
+    const scale = 1 - Math.min(pull.distance / 1250, .16);
+    const shift = pull.slide.offsetWidth * (1 - scale) / 2;
+    pull.opacity = 1 - Math.min(pull.distance / 330, .66);
+    pull.copy.style.transform = `translate(${shift}px, ${travel}px) scale(${scale})`;
+    screen.style.opacity = pull.opacity;
+  }
+
+  function dragPull(x, y, event) {
+    const distance = y - pull.y;
+    const sideways = Math.abs(x - pull.x);
+    if (!pull.copy) {
+      if (Math.max(Math.abs(distance), sideways) < 7) return;
+      if (distance <= sideways || !event.cancelable) {
+        pull = undefined;
+        return;
+      }
+    }
+    if (event.cancelable) event.preventDefault();
+    const now = performance.now();
+    pull.speed = (y - pull.lastY) / Math.max(1, now - pull.lastTime);
+    pull.lastTime = now;
+    pull.lastY = y;
+    showPull(distance);
+  }
+
+  async function releasePull(canceled = false) {
+    const gesture = pull;
+    pull = undefined;
+    if (!gesture?.copy) return;
+    screen.classList.remove('is-pulling');
+    suppressTap = true;
+    const swipeSpeed = performance.now() - gesture.lastTime < 100 ? gesture.speed : 0;
+    const threshold = Math.min(112, screen.clientHeight * .19);
+    if (!canceled && (gesture.distance >= threshold || (gesture.distance >= 42 && swipeSpeed > .65))) {
+      closeReader(gesture.copy, gesture.opacity);
+      return;
+    }
+
+    screen.classList.add('is-transitioning');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timing = { duration: reduced ? 160 : 330, easing: 'ease-out', fill: 'both' };
+    const settle = gesture.copy.animate([
+      { transform: gesture.copy.style.transform },
+      ...(!reduced ? [{ transform: 'translateY(-4px)', offset: .72 }] : []),
+      { transform: 'none' }
+    ], timing);
+    const fade = screen.animate([{ opacity: gesture.opacity }, { opacity: 1 }], timing);
+    const cancel = () => { settle.cancel(); fade.cancel(); };
+    signal.addEventListener('abort', cancel, { once: true });
+    await Promise.allSettled([settle.finished, fade.finished]);
+    signal.removeEventListener('abort', cancel);
+    screen.style.opacity = '';
+    screen.classList.remove('is-transitioning');
+    gesture.slide.classList.remove('motion-hidden');
+    gesture.copy.remove();
+    cancel();
+  }
+
+  screen.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) {
+      if (pull?.input === 'touch') releasePull(true);
+      return;
+    }
+    const finger = event.changedTouches[0];
+    beginPull(event.target, finger.clientX, finger.clientY, 'touch');
+  }, { passive: true, signal });
+  screen.addEventListener('touchmove', event => {
+    if (pull?.input !== 'touch' || event.touches.length !== 1) return;
+    const finger = event.touches[0];
+    dragPull(finger.clientX, finger.clientY, event);
+  }, { passive: false, signal });
+  screen.addEventListener('touchend', () => {
+    if (pull?.input === 'touch') releasePull();
+  }, { signal });
+  screen.addEventListener('touchcancel', () => {
+    if (pull?.input === 'touch') releasePull(true);
+  }, { signal });
+
+  screen.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button === 0) {
+      beginPull(event.target, event.clientX, event.clientY, 'mouse');
+    }
+  }, { signal });
+  document.addEventListener('pointermove', event => {
+    if (pull?.input === 'mouse') dragPull(event.clientX, event.clientY, event);
+  }, { signal });
+  document.addEventListener('pointerup', () => {
+    if (pull?.input === 'mouse') releasePull();
+  }, { signal });
+  screen.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    if (!pull && event.deltaY < 0) beginPull(event.target, 0, 0, 'wheel');
+    if (pull?.input !== 'wheel') return;
+    event.preventDefault();
+    const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? screen.clientHeight : 1;
+    showPull(pull.distance - event.deltaY * multiplier);
+    clearTimeout(wheelRelease);
+    wheelRelease = setTimeout(() => releasePull(), 110);
+  }, { passive: false, signal });
+  signal.addEventListener('abort', () => {
+    clearTimeout(wheelRelease);
+    pull?.copy?.remove();
+  }, { once: true });
 }
-function form(){stopReading();app.replaceChildren();const panel=document.createElement('section');panel.className='panel';const back=element('button','전체 구절','plain back');back.onclick=home;const heading=element('h1','구절 추가');const f=document.createElement('form');const l1=element('label','책과 장절');l1.htmlFor='ref';const ref=document.createElement('input');ref.id='ref';ref.required=true;ref.placeholder='예: 요한복음 3장 16절';const l2=element('label','구절');l2.htmlFor='verse';const verse=document.createElement('textarea');verse.id='verse';verse.required=true;verse.placeholder='암송할 구절을 입력해 주세요';const actions=document.createElement('div');actions.className='actions';const submit=element('button','저장하기','primary');submit.type='submit';actions.append(submit);f.append(l1,ref,l2,verse,actions);f.onsubmit=e=>{e.preventDefault();if(!ref.value.trim()||!verse.value.trim())return;cards.push({reference:ref.value.trim(),text:verse.value.trim()});save();home()};panel.append(back,heading,f);app.append(panel)}document.querySelector('#add').onclick=form;home();
+function form(){stopReading();app.replaceChildren();const panel=document.createElement('section');panel.className='panel';const back=element('button','전체 구절','plain back');back.onclick=home;const heading=element('h1','구절 추가');const f=document.createElement('form');const l1=element('label','책과 장절');l1.htmlFor='ref';const ref=document.createElement('input');ref.id='ref';ref.required=true;ref.placeholder='예: 요한복음 3장 16절';const l2=element('label','구절');l2.htmlFor='verse';const verse=document.createElement('textarea');verse.id='verse';verse.required=true;verse.placeholder='암송할 구절을 입력해 주세요';const actions=document.createElement('div');actions.className='actions';const submit=element('button','저장하기','primary');submit.type='submit';actions.append(submit);f.append(l1,ref,l2,verse,actions);f.onsubmit=e=>{e.preventDefault();if(!ref.value.trim()||!verse.value.trim())return;const card={reference:ref.value.trim(),text:verse.value.trim()};customCards.push(card);cards.push(card);save();home()};panel.append(back,heading,f);app.append(panel)}document.querySelector('#add').onclick=form;home();
+setupLibraryMenu();
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error)); }
 </script></body></html>

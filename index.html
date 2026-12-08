@@ -30,6 +30,7 @@
   --quiz-wrong-bg: #f5e5e4;
   --quiz-right: #365b43;
   --quiz-right-bg: #e3ede4;
+  --quiz-button-edge: #292c28;
   --menu-shadow: #292a2930;
   --menu-scrim: #292a2952;
   scrollbar-gutter: stable;
@@ -236,8 +237,13 @@ html:has(.library-drawer[open]) { overflow: hidden; }
   border-radius: 14px; background: var(--verse-bg); overflow-wrap: anywhere;
 }
 .quiz-card h2 { margin: 0; font-size: clamp(19px, 4.8vw, 25px); letter-spacing: -.05em; }
+.quiz-type { margin: 0 0 7px; color: var(--muted-ink); font-size: 13px; font-weight: 750; }
 .quiz-prompt { margin: 6px 0 18px; color: var(--muted-ink); font-size: 14px; }
 .quiz-sentence { font-size: clamp(17px, 4vw, 23px); line-height: 2.05; white-space: pre-wrap; }
+.quiz-solution {
+  margin: 14px 0 0; padding: 12px 14px; border-radius: 8px;
+  background: var(--quiz-right-bg); color: var(--quiz-right);
+}
 .quiz-blank {
   display: inline-block; width: clamp(84px, 25vw, 128px); max-width: 100%; padding: 4px 7px;
   border-radius: 6px; border: 1px solid var(--field-border); font-size: 16px;
@@ -254,16 +260,19 @@ html:has(.library-drawer[open]) { overflow: hidden; }
 .quiz-answers > button { text-align: left; }
 .quiz-answers.is-word-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .quiz-answers.is-word-choice button { text-align: center; min-width: 0; }
-.quiz-bank, .quiz-order { display: flex; flex-wrap: wrap; gap: 7px; }
-.quiz-order, .quiz-chain {
-  min-height: 60px; align-content: start; padding: 9px; margin: 0 0 14px;
-  border: 1px dashed var(--field-border); border-radius: 8px; background: var(--field-bg);
-}
-.quiz-chain { line-height: 1.95; }
+.quiz-bank { display: flex; flex-wrap: wrap; gap: 7px; }
 .quiz-bank > button[hidden] { display: none; }
-.quiz-placeholder { align-self: center; color: var(--muted-ink); font-size: 14px; }
-.quiz-missed { font-weight: 750; text-decoration: underline; text-underline-offset: .22em; }
-.quiz-missed, .quiz-wrong { color: var(--quiz-wrong); background: var(--quiz-wrong-bg); }
+.quiz-slot {
+  display: inline-block; min-width: 2.65em; min-height: 1.65em; padding: 0 .3em;
+  vertical-align: baseline; border: 0; border-bottom: 2px solid var(--field-border);
+  border-radius: 5px; background: var(--field-bg); color: inherit;
+  font: inherit; line-height: 1.55; text-align: center;
+}
+button.quiz-slot { min-height: 32px; }
+.quiz-slot[aria-current="step"] { border-bottom-color: var(--action-bg); }
+.quiz-slot.quiz-right { border-bottom-color: var(--quiz-right); }
+.quiz-slot.quiz-wrong { border-bottom-color: var(--quiz-wrong); }
+.quiz-wrong { color: var(--quiz-wrong); background: var(--quiz-wrong-bg); }
 .quiz-right { color: var(--quiz-right); background: var(--quiz-right-bg); }
 .quiz-feedback { margin: 12px 0 0; font-size: 14px; }
 .quiz-feedback:empty { display: none; }
@@ -271,8 +280,15 @@ html:has(.library-drawer[open]) { overflow: hidden; }
 .quiz-score { margin: 10px 0; font-size: clamp(38px, 9vw, 64px); line-height: 1.1; font-weight: 750; }
 .quiz-shell .actions { flex-wrap: wrap; }
 .quiz-shell button.primary:disabled { opacity: .55; cursor: default; }
+.quiz-continue {
+  width: 100%; min-height: 56px; padding: 12px 18px;
+  border-radius: 11px; border-bottom: 5px solid var(--quiz-button-edge);
+  font-weight: 750;
+}
+.quiz-continue:active { border-bottom-width: 2px; transform: translateY(3px); }
 @media (prefers-reduced-motion: reduce) {
   .u286 :is(.u286-ls,.u286-it) { transition: none !important; }
+  .quiz-continue:active { transform: none; }
 }
 </style></head><body><div id="library-page">
 <header>
@@ -295,47 +311,90 @@ html:has(.library-drawer[open]) { overflow: hidden; }
     <nav class="u286-mn" aria-label="암송 카드 메뉴"><div class="u286-vw"></div></nav>
   </div>
 </dialog>
+<audio id="quiz-sound-correct" src="./quiz-correct.mp3" preload="auto"></audio>
+<audio id="quiz-sound-wrong" src="./quiz-wrong.mp3" preload="auto"></audio>
+<audio id="quiz-sound-result" src="./quiz-result.mp3" preload="auto"></audio>
 <script type="application/json" id="verse-set">
 [
   {
-    "reference": "창세기 1:27",
-    "text": "하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고"
+    "reference": "고린도전서 15:58",
+    "text": "그러므로 내 사랑하는 형제들아, 견실하며 흔들리지 말고 항상 주의 일에 더욱 힘쓰는 자들이 되라. 이는 너희 수고가 주 안에서 헛되지 않은 줄 앎이라."
   },
   {
-    "reference": "창세기 1:28",
-    "text": "하나님이 그들에게 복을 주시며 하나님이 그들에게 이르시되 생육하고번성하여 땅에 충만하라, 땅을 정복하라, 바다의 물고기와 하늘의 새와 땅에 움직이는모든 생물을 다스리라 하시니라"
+    "reference": "히브리서 12:3",
+    "text": "너희가 피곤하여 낙심하지 않기 위하여 죄인들이 이같이 자기에게 거역한 일을 참으신 이를 생각하라."
   },
   {
-    "reference": "창세기 2:7",
-    "text": "여호와 하나님이 땅의 흙으로 사람을 지으시고 생기를 그 코에 불어넣으시니 사람이 생령이 되니라"
+    "reference": "마가복음 10:45",
+    "text": "인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라."
   },
   {
-    "reference": "로마서 3:23",
-    "text": "모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니"
+    "reference": "고린도후서 4:5",
+    "text": "우리는 우리를 전파하는 것이 아니라 오직 그리스도 예수의 주 되신 것과 또 예수를 위하여 우리가 너희의 종 된 것을 전파함이라."
   },
   {
-    "reference": "요한복음 8:44",
-    "text": "너희는 너희 아비 마귀에게서 났으니 너희 아비의 욕심대로 너희도행하고자 하느니라 그는 처음부터 살인한 자요 진리가 그 속에 없으므로 진리에 서지 못하고거짓을 말할 때마다 제 것으로 말하나니 이는 그가 거짓말쟁이요 거짓의 아비가 되었음이라"
+    "reference": "잠언 3:9-10",
+    "text": "네 재물과 네 소산물의 처음 익은 열매로 여호와를 공경하라. 그리하면 네 창고가 가득히 차고 네 포도즙 틀에 새 포도즙이 넘치리라."
   },
   {
-    "reference": "창세기 3:5~6",
-    "text": "5. 너희가 그것을 먹는 날에는 너희 눈이 밝아져 하나님과 같이 되어선악을 알 줄 하나님이 아심이니라  6. 여자가 그 나무를 본즉 먹음직도 하고 보암직도 하고 지혜롭게 할 만큼 탐스럽기도 한 나무인지라 여자가 그 열매를 따먹고 자기와함께 있는 남편에게도 주매 그도 먹은지라"
+    "reference": "고린도후서 9:6-7",
+    "text": "이것이 곧 적게 심는 자는 적게 거두고 많이 심는 자는 많이 거둔다 하는 말이로다. 각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라."
   },
   {
-    "reference": "골로새서 2:8",
-    "text": "누가 철학과 헛된 속임수로 너희를 사로잡을까 주의하라 이것은 사람의 전통과 세상의 초등학문을 따름이요 그리스도를 따름이 아니니라"
+    "reference": "사도행전 1:8",
+    "text": "오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라."
   },
   {
-    "reference": "이사야 64:6",
-    "text": "무릇 우리는 다 부정한 자 같아서 우리의 의는 다 더러운 옷 같으며 우리는다 잎사귀 같이 시들므로 우리의 죄악이 바람 같이 우리를 몰아가나이다"
+    "reference": "마태복음 28:19-20",
+    "text": "그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고, 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라. 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라."
   },
   {
-    "reference": "사도행전 4:12",
-    "text": "다른 이로써는 구원을 받을 수 없나니 천하 사람 중에 구원을 받을 만한다른 이름을 우리에게 주신 일이 없음이라 하였더라"
+    "reference": "요한복음 13:34-35",
+    "text": "새 계명을 너희에게 주노니 서로 사랑하라. 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라. 너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라."
   },
   {
-    "reference": "로마서 5:8",
-    "text": "우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로하나님께서 우리에 대한 자기의 사랑을 확증하셨느니라"
+    "reference": "요한일서 3:18",
+    "text": "자녀들아, 우리가 말과 혀로만 사랑하지 말고 행함과 진실함으로 하자."
+  },
+  {
+    "reference": "빌립보서 2:3-4",
+    "text": "아무 일에든지 다툼이나 허영으로 하지 말고 오직 겸손한 마음으로 각각 자기보다 남을 낫게 여기고, 각각 자기 일을 돌볼뿐더러 또한 각각 다른 사람들의 일을 돌보아 나의 기쁨을 충만하게 하라."
+  },
+  {
+    "reference": "베드로전서 5:5-6",
+    "text": "젊은 자들아, 이와 같이 장로들에게 순종하고 다 서로 겸손으로 허리를 동이라. 하나님은 교만한 자를 대적하시되 겸손한 자들에게는 은혜를 주시느니라. 그러므로 하나님의 능하신 손 아래에서 겸손하라. 때가 되면 너희를 높이시리라"
+  },
+  {
+    "reference": "에베소서 5:3",
+    "text": "음행과 온갖 더러운 것과 탐욕은 너희 중에서 그 이름조차도 부르지 말라. 이는 성도에게 마땅한 바니라."
+  },
+  {
+    "reference": "베드로전서 2:11",
+    "text": "사랑하는 자들아, 거류민과 나그네 같은 너희를 권하노니 영혼을 거슬러 싸우는 육체의 정욕을 제어하라."
+  },
+  {
+    "reference": "레위기 19:11",
+    "text": "너희는 도둑질하지 말며, 속이지 말며, 서로 거짓말하지 말며."
+  },
+  {
+    "reference": "사도행전 24:16",
+    "text": "이것으로 말미암아 나도 하나님과 사람에 대하여 항상 양심에 거리낌이 없기를 힘쓰나이다."
+  },
+  {
+    "reference": "히브리서 11:6",
+    "text": "믿음이 없이는 하나님을 기쁘시게 하지 못하나니, 하나님께 나아가는 자는 반드시 그가 계신 것과 또한 그가 자기를 찾는 자들에게 상 주시는 이심을 믿어야 할지니라."
+  },
+  {
+    "reference": "로마서 4:20-21",
+    "text": "믿음이 없어 하나님의 약속을 의심하지 않고, 믿음으로 견고하여져서 하나님께 영광을 돌리며, 약속하신 그것을 또한 능히 이루실 줄을 확신하였으니."
+  },
+  {
+    "reference": "갈라디아서 6:9-10",
+    "text": "우리가 선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라. 그러므로 우리는 기회 있는 대로 모든 이에게 착한 일을 하되 더욱 믿음의 가정들에게 할지니라."
+  },
+  {
+    "reference": "마태복음 5:16",
+    "text": "이같이 너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라."
   }
 ]
 </script><script>
@@ -354,23 +413,53 @@ function loadCards(key) {
   }
 }
 const defaults = JSON.parse(document.querySelector('#verse-set').textContent);
-// Extract user-created cards from the former storage format, which also saved built-in cards.
+// Legacy saves included the original built-in deck. Match its exact cards without storing their text.
+const legacyDefaultFingerprints = new Set([
+  1710245631, 371864943, 1229393671, 4228044542, 5800413,
+  1858294780, 4245343234, 1181906875, 2129958204, 2075473093
+]);
+function cardFingerprint({ reference, text }) {
+  const data = JSON.stringify([reference, text]);
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < data.length; index++) {
+    hash = Math.imul(hash ^ data.charCodeAt(index), 0x01000193);
+  }
+  return hash >>> 0;
+}
 const customCards = loadCards(storageKey) ?? (loadCards(legacyStorageKey) ?? []).filter(card =>
-  !defaults.some(verse => verse.reference === card.reference && verse.text === card.text));
+  !legacyDefaultFingerprints.has(cardFingerprint(card)));
 const cards = [...defaults, ...customCards];
 function save() { localStorage.setItem(storageKey, JSON.stringify(customCards)); }
 function element(tag,content,cls){const el=document.createElement(tag);el.textContent=content;if(cls)el.className=cls;return el}
 
 const quizModes = {
   blanks: { title: '빈칸 채우기', prompt: '빈칸에 들어갈 단어를 적으세요.', render: blankQuestion },
-  order: { title: '단어 순서 맞추기', prompt: '단어를 눌러 구절의 순서대로 놓으세요.', render: orderQuestion },
+  order: { title: '단어 순서 맞추기', prompt: '섞인 단어를 눌러 빈칸에 순서대로 놓으세요.', render: orderQuestion },
   reference: { title: '구절 찾기', prompt: '이 장절에 해당하는 구절을 고르세요.', render: referenceQuestion },
-  chain: { title: '이어질 단어 고르기', prompt: '네 단어 중 이어질 단어를 하나 고르세요.', render: chainQuestion }
+  chain: { title: '이어질 단어 고르기', prompt: '네 선택지 중 표시된 빈칸에 들어갈 단어를 고르세요.', render: chainQuestion }
 };
-const quizRoundSize = 5;
+const quizRoundSize = 10;
 const wordChoiceCount = 4;
 // These words supplement a short deck. They are not tied to any particular verse set.
 const reserveWords = '기차 가위 우산 모래 단추 거울 피아노 구름 연필 토끼 벽돌 종이 호수 접시 등대 주머니 자전거 나비 사과 양말 봉투 시계 그림자 바구니 정거장 장갑 lantern pebble violin basket mirror rabbit paper clock ocean cloud'.split(' ');
+// Reusable groups of real words that can play the same grammatical role.
+const reviewedWordGroups = [
+  ['내', '네', '제', '우리', '그의'],
+  ['거리낌이', '가책이', '찔림이', '부끄러움이', '꺼림칙함이'],
+  ['항상', '늘', '언제나', '한결같이', '변함없이'],
+  ['오직', '오로지', '다만', '단지'],
+  ['반드시', '꼭', '필히', '틀림없이'],
+  ['그러므로', '그러니', '따라서', '그렇기에', '그러기에'],
+  ['도리어', '오히려', '외려', '반대로']
+];
+// Words with different senses use independent groups tied to their neighboring words.
+const contextualWordGroups = [
+  { answer: '더욱', after: '힘쓰는', choices: ['더', '한층', '한결', '훨씬'] },
+  { answer: '더욱', before: '하되', after: '믿음의', choices: ['특히', '무엇보다', '더더욱'] },
+  { answer: '같이', before: '이와', after: '장로들에게', choices: ['동일하게', '유사하게', '비슷하게'] },
+  { answer: '함께', before: '항상', after: '있으리라', choices: ['같이', '더불어', '한데'] }
+];
+const familiarEndings = /(?:시니라|시리라|더니라|느니라|지니라|이니라|하거늘|하노라|하였으니|하였으므로|하면서|하도록|하기를|하시기를|하였으매|하라|하되|하며|하고|한다)$/u;
 
 function answerKey(value) {
   return value.trim().normalize('NFC').toLocaleLowerCase('ko');
@@ -383,7 +472,7 @@ function verseTokens(text) {
     const word = match[0].match(/[\p{L}\p{N}](?:.*[\p{L}\p{N}\p{M}])?/u);
     if (!word) continue;
     const start = match.index + word.index;
-    words.push({ value: word[0], start, end: start + word[0].length });
+    words.push({ value: word[0], start, end: start + word[0].length, index: words.length });
   }
   return words;
 }
@@ -407,97 +496,92 @@ function uniqueBy(values, key) {
   });
 }
 
-function buildQuiz(mode, deck) {
-  const entries = deck.map(card => ({ ...card, words: verseTokens(card.text) })).filter(card => card.words.length);
-  const vocabulary = uniqueBy(entries.flatMap(card => card.words.map(word => word.value)), answerKey);
+function buildQuiz(deck) {
   const textKey = card => answerKey(card.text.replace(/\s+/gu, ' '));
   const referenceKey = card => answerKey(card.reference.replace(/\s+/gu, ' '));
-  const eligible = entries.filter(card => {
-    if (mode === 'order') return new Set(card.words.map(word => answerKey(word.value))).size > 1;
+  const entries = uniqueBy(
+    shuffled(deck).map(card => ({ ...card, words: verseTokens(card.text) })).filter(card => card.words.length),
+    card => `${referenceKey(card)}\n${textKey(card)}`
+  );
+  if (!entries.length) return [];
+  const vocabulary = uniqueBy(entries.flatMap(card => card.words.map(word => word.value)), answerKey);
+  const pools = {
+    blanks: entries,
+    order: entries.filter(card => new Set(card.words.map(word => answerKey(word.value))).size > 1),
+    reference: entries.filter(card => {
+      // One reference must point to a single text, with at least one alternative available.
+      const alternatives = entries.filter(other => textKey(other) !== textKey(card));
+      return alternatives.length > 0 && alternatives.every(other => referenceKey(other) !== referenceKey(card));
+    }),
+    chain: entries
+  };
+  const modes = Object.keys(quizModes).filter(mode => pools[mode].length);
+  const queue = [];
+  while (queue.length < quizRoundSize) {
+    const cycle = shuffled(modes);
+    if (cycle.length > 1 && cycle[0] === queue.at(-1)) cycle.push(cycle.shift());
+    queue.push(...cycle);
+  }
+  const used = new Set();
+  let blankCount = 0;
+  return queue.slice(0, quizRoundSize).map(mode => {
+    const pool = shuffled(pools[mode]);
+    const card = pool.find(entry => !used.has(entry)) ?? pool[0];
+    used.add(card);
+    const question = { mode, card };
+    if (mode === 'blanks') question.targets = chooseBlankTargets(card.words, ++blankCount);
+    if (mode === 'order' || mode === 'chain') {
+      question.targets = chooseMaskedWords(card.words);
+      question.vocabulary = vocabulary;
+    }
     if (mode === 'reference') {
-      // Do not ask questions when one reference could mean more than one answer.
-      const sameReference = entries.filter(other => referenceKey(card) === referenceKey(other));
-      return sameReference.every(other => textKey(card) === textKey(other)) &&
-        entries.some(other => textKey(card) !== textKey(other));
+      question.distractors = uniqueBy(
+        shuffled(entries).filter(other => textKey(other) !== textKey(card)), textKey
+      ).slice(0, 3);
     }
-    return true;
-  });
-  const round = uniqueBy(shuffled(eligible), card => `${referenceKey(card)}\n${textKey(card)}`).slice(0, quizRoundSize);
-  return round.map((card, index) => {
-    const distractors = mode === 'reference'
-      ? uniqueBy(shuffled(entries).filter(other => textKey(other) !== textKey(card)), textKey).slice(0, 3)
-      : [];
-    return { card, index, vocabulary, distractors };
+    return question;
   });
 }
 
-function closeSpelling(a, b) {
-  const left = Array.from(answerKey(a));
-  const right = Array.from(answerKey(b));
-  if (left.length > 1 && right.length > 1 &&
-      (left.slice(0, 2).join('') === right.slice(0, 2).join('') ||
-       left.slice(-2).join('') === right.slice(-2).join(''))) return true;
-  const leftParts = Array.from(left.join('').normalize('NFD'));
-  const rightParts = Array.from(right.join('').normalize('NFD'));
-  return leftParts.length === rightParts.length &&
-    leftParts.filter((part, index) => part !== rightParts[index]).length <= 1;
+function chooseMaskedWords(words) {
+  const count = Math.max(1, Math.round(words.length / 3));
+  return shuffled(words).slice(0, count).sort((a, b) => a.index - b.index);
 }
 
-function confusableWords(answer, pool, excluded) {
-  const spelling = Array.from(answerKey(answer));
-  const available = shuffled(pool.filter(word => !excluded.has(answerKey(word))));
-  // Prefer real words sharing a stem or ending before making near-spelling variants.
-  if (spelling.length >= 2) {
-    const beginning = spelling.slice(0, 2).join('');
-    const ending = spelling.slice(-2).join('');
-    const groups = shuffled([
-      available.filter(word => answerKey(word).startsWith(beginning)),
-      available.filter(word => answerKey(word).endsWith(ending))
-    ]);
-    const group = groups.find(words => words.length >= wordChoiceCount - 1);
-    if (group) return group.slice(0, wordChoiceCount - 1);
-  }
-  const parts = Array.from(answer.normalize('NFD'));
-  const candidates = available.map(word => Array.from(word.normalize('NFD')));
-  // Every option shares the same spelling pattern and varies in the same single position.
-  const patterns = shuffled(parts.map((part, index) => {
-    const code = part.codePointAt(0);
-    const hangulRanges = [[0x1100, 19], [0x1161, 21], [0x11a8, 27]];
-    const range = hangulRanges.find(([first, length]) => code >= first && code < first + length);
-    const alphabet = range ? Array.from({ length: range[1] }, (_, offset) => String.fromCodePoint(range[0] + offset))
-      : /[a-z]/i.test(part) ? Array.from(part === part.toUpperCase() ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'abcdefghijklmnopqrstuvwxyz')
-      : /[0-9]/.test(part) ? Array.from('0123456789') : [];
-    const real = candidates.filter(value => value.length === parts.length &&
-      value.every((letter, position) => position === index || letter === parts[position])).map(value => value[index]);
-    const options = [...real, ...shuffled(alphabet)].map(replacement =>
-      [...parts.slice(0, index), replacement, ...parts.slice(index + 1)].join('').normalize('NFC'));
-    return { realCount: real.length, options };
-  })).sort((a, b) => b.realCount - a.realCount);
-  for (const pattern of patterns) {
-    const options = uniqueBy(pattern.options.filter(word => !excluded.has(answerKey(word))), answerKey);
-    if (options.length >= wordChoiceCount - 1) return options.slice(0, wordChoiceCount - 1);
-  }
-  // Use a shared suffix pattern for scripts without a configured character range.
-  return shuffled('abcdefghijklmnpqrstuvwxyz').map(suffix => answer + suffix)
-    .filter(word => !excluded.has(answerKey(word))).slice(0, wordChoiceCount - 1);
+function reviewedChoicesFor(target, card) {
+  const answer = answerKey(target.value);
+  const before = answerKey(card.words[target.index - 1]?.value ?? '');
+  const after = answerKey(card.words[target.index + 1]?.value ?? '');
+  const rule = contextualWordGroups.find(rule => rule.answer === answer &&
+    (!rule.before || rule.before === before) && (!rule.after || rule.after === after));
+  if (rule) return rule.choices;
+  return (reviewedWordGroups.find(group => group.includes(answer)) ?? []).filter(word => word !== answer);
 }
 
-function nextWordOptions(answer, vocabulary, previous, upcoming) {
-  const excluded = new Set([answer, ...previous, upcoming ?? ''].map(answerKey));
-  const sameScript = word => /\p{Script=Hangul}/u.test(word) === /\p{Script=Hangul}/u.test(answer);
-  const pool = [...shuffled(vocabulary), ...shuffled(reserveWords).filter(sameScript)];
-  let choices = [];
-  if (Math.random() < .5) {
-    const unrelated = [answer];
-    for (const word of pool) {
-      if (excluded.has(answerKey(word)) || unrelated.some(other => closeSpelling(word, other))) continue;
-      unrelated.push(word);
-      if (unrelated.length === wordChoiceCount) break;
-    }
-    choices = unrelated.slice(1);
+function nextWordOptions(target, card, vocabulary, previous = [], upcoming = '') {
+  const answer = target.value;
+  const needed = wordChoiceCount - 1;
+  const answerId = answerKey(answer);
+  const exclude = new Set([answerId, answerKey(upcoming)]);
+  const previousIds = new Set(previous.map(answerKey));
+  const usable = pool => uniqueBy([...pool], answerKey).filter(word => !exclude.has(answerKey(word)));
+  const fresh = pool => shuffled(usable(pool)).filter(word => !previousIds.has(answerKey(word)));
+  // Only use a close set when all three alternatives come from a reviewed group.
+  const reviewed = reviewedChoicesFor(target, card);
+  const reviewedChoices = uniqueBy([...fresh(reviewed), ...shuffled(usable(reviewed))], answerKey);
+  let choices = reviewedChoices;
+  if (choices.length < needed || Math.random() >= .5) {
+    // Fall back to real entries, with matching verb endings preferred when available.
+    const ending = answer.match(familiarEndings)?.[0];
+    const isHangul = /\p{Script=Hangul}/u.test(answer);
+    const sameScript = word => /\p{Script=Hangul}/u.test(word) === isHangul;
+    const matchingEnding = ending ? vocabulary.filter(word => word.endsWith(ending)) : [];
+    choices = uniqueBy([
+      ...fresh(matchingEnding), ...fresh(vocabulary.filter(sameScript)),
+      ...fresh(reserveWords.filter(sameScript)), ...fresh(reserveWords)
+    ], answerKey);
   }
-  if (choices.length !== wordChoiceCount - 1) choices = confusableWords(answer, vocabulary, excluded);
-  return shuffled([answer, ...choices]);
+  return shuffled([answer, ...choices.slice(0, needed)]);
 }
 
 function quizButton(text, action, className = 'quiz-choice') {
@@ -513,27 +597,38 @@ function quizStatus(className = 'quiz-feedback') {
   return status;
 }
 
-function blankQuestion(panel, { card, index }, finish) {
-  const count = Math.min(1 + Math.floor(index / 2), card.words.length);
-  const keywords = card.words.filter(word => Array.from(word.value).length >= 2);
-  const targets = shuffled(keywords.length >= count ? keywords : card.words)
+function chooseBlankTargets(words, difficulty) {
+  const count = Math.min(difficulty, 3, words.length);
+  const keywords = words.filter(word => Array.from(word.value).length >= 2);
+  return shuffled(keywords.length >= count ? keywords : words)
     .slice(0, count).sort((a, b) => a.start - b.start);
-  const form = document.createElement('form');
+}
+
+function verseWithFields(card, targets, fields) {
   const sentence = element('p', '', 'quiz-sentence');
-  const feedback = quizStatus();
   let offset = 0;
-  const fields = targets.map((word, index) => {
+  targets.forEach((word, index) => {
+    sentence.append(card.text.slice(offset, word.start), fields[index]);
+    offset = word.end;
+  });
+  sentence.append(card.text.slice(offset));
+  return sentence;
+}
+
+function blankQuestion(panel, { card, targets }, finish) {
+  const count = targets.length;
+  const form = document.createElement('form');
+  const feedback = quizStatus();
+  const fields = targets.map((_, index) => {
     const input = element('input', '', 'quiz-blank');
     input.required = true;
     input.autocomplete = 'off';
     input.setAttribute('autocapitalize', 'none');
     input.spellcheck = false;
     input.setAttribute('aria-label', `${index + 1}번째 빈칸`);
-    sentence.append(card.text.slice(offset, word.start), input);
-    offset = word.end;
     return input;
   });
-  sentence.append(card.text.slice(offset));
+  const sentence = verseWithFields(card, targets, fields);
   const submit = element('button', '채점하기', 'primary');
   const actions = element('div', '', 'actions');
   actions.append(submit);
@@ -555,59 +650,79 @@ function blankQuestion(panel, { card, index }, finish) {
   };
 }
 
-function orderQuestion(panel, { card }, finish) {
-  const words = card.words.map(word => word.value);
+function orderQuestion(panel, { card, targets, vocabulary }, finish) {
+  const words = targets.map(word => word.value);
   const bank = element('div', '', 'quiz-bank');
-  const order = element('div', '', 'quiz-order');
-  order.setAttribute('aria-label', '고른 단어');
-  const choices = shuffled(words).map(value => ({ value }));
+  bank.setAttribute('aria-label', '빈칸에 넣을 단어');
+  const values = [...words];
+  if (new Set(values.map(answerKey)).size === 1) {
+    const alternative = nextWordOptions(targets[0], card, vocabulary)
+      .find(value => answerKey(value) !== answerKey(words[0]));
+    values.push(alternative);
+  }
+  const choices = shuffled(values);
   // A shuffle can return the solution, including when the verse repeats several words.
-  if (choices.every((choice, index) => answerKey(choice.value) === answerKey(words[index]))) {
-    const other = choices.findIndex(choice => answerKey(choice.value) !== answerKey(choices[0].value));
+  if (choices.length === words.length && choices.every((choice, index) => answerKey(choice) === answerKey(words[index]))) {
+    const other = choices.findIndex(choice => answerKey(choice) !== answerKey(choices[0]));
     [choices[0], choices[other]] = [choices[other], choices[0]];
   }
-  const picked = [];
-  const placeholder = element('span', '고른 단어가 여기에 표시돼요.', 'quiz-placeholder');
+  const picked = words.map(() => null);
   const feedback = quizStatus();
   const submit = quizButton('채점하기', () => {
-    if (picked.length !== words.length || submit.disabled) return;
+    if (picked.includes(null) || submit.disabled) return;
     let correct = 0;
-    [...order.children].forEach((button, index) => {
-      const matches = answerKey(picked[index].value) === answerKey(words[index]);
+    fields.forEach((button, index) => {
+      const matches = answerKey(picked[index].textContent) === answerKey(words[index]);
       correct += Number(matches);
       button.disabled = true;
       button.classList.add(matches ? 'quiz-right' : 'quiz-wrong');
     });
+    for (const button of bank.children) button.disabled = true;
     submit.disabled = true;
-    feedback.textContent = correct === words.length ? '순서가 맞아요.' : `정답 · ${card.text}`;
+    feedback.textContent = correct === words.length ? '모든 빈칸을 맞혔어요.' : `정답 · ${card.text}`;
     finish(correct === words.length ? 1 : 0);
   }, 'primary');
-  submit.disabled = true;
-  choices.forEach(choice => {
-    const button = quizButton(choice.value, () => {
-      picked.push(choice);
-      placeholder.remove();
+
+  const fields = words.map((_, index) => quizButton('', () => {
+    const choice = picked[index];
+    picked[index] = null;
+    choice.hidden = false;
+    syncFields();
+    choice.focus({ preventScroll: true });
+  }, 'quiz-slot'));
+
+  function syncFields() {
+    const next = picked.indexOf(null);
+    fields.forEach((field, index) => {
+      const word = picked[index]?.textContent;
+      field.textContent = word ?? '…';
+      field.disabled = !word;
+      field.setAttribute('aria-label', word ? `${index + 1}번째 빈칸, ${word} 빼기` : `${index + 1}번째 빈칸`);
+      if (index === next) field.setAttribute('aria-current', 'step');
+      else field.removeAttribute('aria-current');
+    });
+    submit.disabled = next !== -1;
+    return next;
+  }
+
+  choices.forEach(word => {
+    const button = quizButton(word, event => {
+      const index = picked.indexOf(null);
+      if (index < 0) return;
+      picked[index] = button;
       button.hidden = true;
-      const chosen = quizButton(choice.value, () => {
-        picked.splice(picked.indexOf(choice), 1);
-        chosen.remove();
-        button.hidden = false;
-        if (!picked.length) order.append(placeholder);
-        submit.disabled = true;
-        button.focus();
-      });
-      chosen.setAttribute('aria-label', `${choice.value} 빼기`);
-      order.append(chosen);
-      submit.disabled = picked.length !== words.length;
-      const focus = submit.disabled ? [...bank.children].find(option => !option.hidden) : submit;
-      if (document.activeElement === button || document.activeElement === document.body) focus?.focus({ preventScroll: true });
+      const next = syncFields();
+      if (event.detail === 0) {
+        const focus = next === -1 ? submit : [...bank.children].find(option => !option.hidden);
+        focus?.focus({ preventScroll: true });
+      }
     });
     bank.append(button);
   });
-  order.append(placeholder);
+  syncFields();
   const actions = element('div', '', 'actions');
   actions.append(submit);
-  panel.append(order, bank, feedback, actions);
+  panel.append(verseWithFields(card, targets, fields), bank, feedback, actions);
 }
 
 function referenceQuestion(panel, { card, distractors }, finish) {
@@ -631,59 +746,82 @@ function referenceQuestion(panel, { card, distractors }, finish) {
   panel.append(answers, feedback);
 }
 
-function chainQuestion(panel, { card, vocabulary }, finish) {
-  const sentence = element('p', '', 'quiz-sentence quiz-chain');
-  const marker = element('span', '…', 'quiz-placeholder');
+function chainQuestion(panel, { card, targets, vocabulary }, finish) {
+  const fields = targets.map((_, index) => {
+    const field = element('span', '…', 'quiz-slot');
+    field.setAttribute('role', 'img');
+    field.setAttribute('aria-label', `${index + 1}번째 빈칸`);
+    return field;
+  });
   const answers = element('div', '', 'quiz-answers is-word-choice');
-  answers.setAttribute('aria-label', '다음 단어 선택지');
+  answers.setAttribute('aria-label', '빈칸 선택지');
   const status = quizStatus('quiz-chain-status');
   let position = 0;
   let correct = 0;
   let previous = [];
-  marker.setAttribute('aria-hidden', 'true');
-  sentence.append(card.text.slice(0, card.words[0].start), marker);
-  panel.append(sentence, status, answers);
+  panel.append(verseWithFields(card, targets, fields), status, answers);
 
   function showOptions() {
-    const word = card.words[position];
-    const upcoming = card.words[position + 1]?.value;
-    const options = nextWordOptions(word.value, vocabulary, previous, upcoming);
+    const word = targets[position];
+    const field = fields[position];
+    field.setAttribute('aria-current', 'step');
+    const upcoming = targets[position + 1]?.value;
+    const options = nextWordOptions(word, card, vocabulary, previous, upcoming);
     previous = options;
     answers.replaceChildren(...options.map(option => quizButton(option, event => {
       // The four buttons are replaced on each turn.
       if (!answers.contains(event.currentTarget)) return;
       const matches = answerKey(option) === answerKey(word.value);
       correct += Number(matches);
-      const filled = element('span', word.value, matches ? '' : 'quiz-missed');
-      if (!matches) filled.setAttribute('aria-label', `놓친 단어 ${word.value}`);
-      const next = card.words[position + 1];
-      marker.before(filled, card.text.slice(word.end, next?.start ?? card.text.length));
+      field.textContent = word.value;
+      field.removeAttribute('role');
+      field.removeAttribute('aria-current');
+      field.removeAttribute('aria-label');
+      field.classList.add(matches ? 'quiz-right' : 'quiz-wrong');
       position++;
       const notice = matches ? '정답' : `오답 · ${word.value} (감점)`;
-      if (next) {
-        status.textContent = `${notice} · 다음 ${position + 1}/${card.words.length}번째 단어`;
+      if (position < targets.length) {
+        status.textContent = `${notice} · 다음 빈칸 ${position + 1}/${targets.length}`;
         showOptions();
         if (event.detail === 0) answers.firstElementChild.focus();
       } else {
-        marker.remove();
         answers.replaceChildren();
-        status.textContent = `${notice} · ${card.words.length}개 중 ${correct}개 정답`;
-        finish(correct / card.words.length);
+        status.textContent = `${notice} · ${targets.length}개 중 ${correct}개 정답`;
+        finish(correct / targets.length);
       }
     })));
   }
-  status.textContent = `1/${card.words.length}번째 단어`;
+  status.textContent = `빈칸 1/${targets.length}`;
   showOptions();
 }
 
-function startQuiz(mode) {
+let activeQuizSound;
+
+function stopQuizSound() {
+  activeQuizSound?.pause();
+  activeQuizSound = undefined;
+}
+
+function playQuizSound(name) {
+  stopQuizSound();
+  const audio = document.querySelector(`#quiz-sound-${name}`);
+  activeQuizSound = audio;
+  if (audio.currentTime > 0) audio.currentTime = 0;
+  // A blocked or unavailable audio file should not interrupt answering a question.
+  audio.play().catch(error => {
+    if (error.name !== 'AbortError') console.warn('Quiz sound could not play:', name, error.message);
+  });
+}
+
+function startQuiz() {
+  stopQuizSound();
   stopReading();
-  const type = quizModes[mode];
-  const round = buildQuiz(mode, cards);
+  const round = buildQuiz(cards);
   const shell = element('section', '', 'quiz-shell');
-  const heading = element('h1', type.title);
+  const heading = element('h1', '암송 테스트');
   heading.tabIndex = -1;
   const returnHome = () => {
+    stopQuizSound();
     home();
     document.querySelector('#library-menu-trigger').focus();
   };
@@ -691,9 +829,7 @@ function startQuiz(mode) {
   app.replaceChildren(shell);
 
   if (!round.length) {
-    const message = mode === 'reference' ? '구절 찾기에는 서로 다른 구절이 두 개 이상 필요하고, 문제의 장절은 한 구절을 가리켜야 해요.' :
-      mode === 'order' ? '서로 다른 단어가 두 개 이상인 구절을 추가해 주세요.' : '먼저 암송 구절을 추가해 주세요.';
-    shell.append(element('p', message, 'quiz-card'));
+    shell.append(element('p', '먼저 암송 구절을 추가해 주세요.', 'quiz-card'));
     heading.focus();
     return;
   }
@@ -707,35 +843,89 @@ function startQuiz(mode) {
   const actions = element('div', '', 'actions');
   meta.append(counter, progress);
   shell.append(meta, panel, actions);
-  let total = 0;
+  const firstMisses = [];
+  let firstScore = 0;
 
-  function showQuestion(index) {
-    const question = round[index];
+  function setContinue(label, action, focus = false) {
+    const button = quizButton(label, action, 'primary quiz-continue');
+    actions.replaceChildren(button);
+    if (focus) button.focus({ preventScroll: true });
+  }
+
+  function showResult(remaining) {
+    const result = element('h2', '테스트 완료');
+    result.tabIndex = -1;
+    counter.textContent = `${round.length}문제 완료`;
+    progress.max = round.length;
+    progress.value = round.length;
+    panel.replaceChildren(result, element('p', `첫 시도 ${Math.round(firstScore / round.length * 100)}점`, 'quiz-score'));
+    if (firstMisses.length) {
+      panel.append(element('p', remaining.length
+        ? `다시 맞힌 문제 ${firstMisses.length - remaining.length}개 · 남은 오답 ${remaining.length}개`
+        : '틀렸던 문제를 모두 다시 맞혔어요.'));
+    }
+    if (remaining.length) {
+      setContinue('남은 오답 다시 풀기', () => startReview(remaining));
+      actions.append(quizButton('새 테스트', startQuiz));
+    } else {
+      setContinue('새 테스트', startQuiz);
+    }
+    result.focus();
+    playQuizSound('result');
+  }
+
+  function startReview(questions) {
+    showCorrection({ questions, missed: [] }, 0);
+  }
+
+  function showCorrection(review, index) {
+    const question = review.questions[index];
+    const title = element('h2', `${question.card.reference} 정답`);
+    title.tabIndex = -1;
+    counter.textContent = `오답 복습 ${index + 1} / ${review.questions.length}`;
+    progress.max = review.questions.length;
+    progress.value = index;
+    panel.replaceChildren(
+      element('p', quizModes[question.mode].title, 'quiz-type'),
+      title,
+      element('p', question.card.text, 'quiz-sentence quiz-solution')
+    );
+    setContinue('이 문제 다시 풀기', () => showQuestion(index, review));
+    title.focus();
+  }
+
+  function showQuestion(index, review = null) {
+    const questions = review?.questions ?? round;
+    const question = questions[index];
+    const type = quizModes[question.mode];
     const reference = element('h2', question.card.reference);
     reference.tabIndex = -1;
-    panel.replaceChildren(reference, element('p', type.prompt, 'quiz-prompt'));
+    panel.replaceChildren(
+      element('p', type.title, 'quiz-type'),
+      reference,
+      element('p', type.prompt, 'quiz-prompt')
+    );
     actions.replaceChildren();
-    counter.textContent = `${index + 1} / ${round.length} 문제`;
+    counter.textContent = `${review ? '오답 복습 ' : ''}${index + 1} / ${questions.length} 문제`;
+    progress.max = questions.length;
     progress.value = index;
     type.render(panel, question, fraction => {
-      total += fraction;
+      const correct = fraction === 1;
+      if (!review) firstScore += fraction;
+      if (!correct) (review?.missed ?? firstMisses).push(question);
       progress.value = index + 1;
-      const last = index + 1 === round.length;
-      const next = quizButton(last ? '결과 보기' : '다음 문제', () => {
-        if (!last) {
-          showQuestion(index + 1);
-          return;
-        }
-        const result = element('h2', '테스트 완료');
-        result.tabIndex = -1;
-        counter.textContent = `${round.length}문제 완료`;
-        panel.replaceChildren(result, element('p', `${Math.round(total / round.length * 100)}점`, 'quiz-score'));
-        actions.replaceChildren(quizButton('다시 하기', () => startQuiz(mode), 'primary'),
-          quizButton('전체 구절', returnHome, 'quiz-choice'));
-        result.focus();
-      }, 'primary');
-      actions.replaceChildren(next);
-      next.focus({ preventScroll: true });
+      const last = index + 1 === questions.length;
+      if (!last) {
+        setContinue('다음 문제', () => {
+          if (review) showCorrection(review, index + 1);
+          else showQuestion(index + 1);
+        }, true);
+      } else if (!review && firstMisses.length) {
+        setContinue('오답 복습 시작', () => startReview(firstMisses), true);
+      } else {
+        setContinue('결과 보기', () => showResult(review?.missed ?? []), true);
+      }
+      playQuizSound(correct ? 'correct' : 'wrong');
     });
     reference.focus();
   }
@@ -754,13 +944,7 @@ function setupLibraryMenu() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const menu = {
     title: '메뉴',
-    items: [{
-      title: '테스트',
-      items: Object.entries(quizModes).map(([key, mode]) => ({
-        title: mode.title,
-        action: () => startQuiz(key)
-      }))
-    }]
+    items: [{ title: '테스트', action: startQuiz }]
   };
   const stack = [menu];
   let closing = false;
